@@ -134,24 +134,22 @@ MQTT là giao thức truyền thông điệp gọn nhẹ theo cơ chế Xuất b
 
 #align(center)[
   #v(4pt)
-  #text(8pt)[TABLE I\ #smallcaps[ĐẶC TÍNH KỸ THUẬT CỦA GIAO THỨC HTTP VÀ MQTT]]
+  #text(8pt)[TABLE I]\
+  #text(8pt)[#smallcaps[Đặc Tính Kỹ Thuật Của Giao Thức HTTP Và MQTT]]
   #v(2pt)
   #set text(8pt)
   #table(
     columns: (1.2fr, 1fr, 1fr),
     inset: (x: 4pt, y: 3.5pt),
-    stroke: none,
-    table.hline(stroke: 1pt),
+    stroke: 0.5pt + black,
     table.header(
       [*Tiêu chí*], [*HTTP (REST)*], [*MQTT (QoS 1)*]
     ),
-    table.hline(stroke: 0.5pt),
     [Mô hình truyền thông], [Request / Response], [Publish / Subscribe],
     [Header Overhead], [350 -- 500 Bytes], [*2 -- 4 Bytes*],
     [Trạng thái TCP], [Mở/đóng theo phiên], [*Persistent Socket*],
     [Xác nhận tin cậy], [Mã HTTP 200 OK], [*Gói tin PUBACK*],
-    [Ứng dụng tối ưu], [Tải cấu hình, OTA], [*Cảm biến định kỳ*],
-    table.hline(stroke: 1pt)
+    [Ứng dụng tối ưu], [Tải cấu hình, OTA], [*Cảm biến định kỳ*]
   )
   #v(3pt)
 ]
@@ -210,26 +208,24 @@ Số liệu đo đạc thực nghiệm từ 100 gói tin (50 gói HTTP POST và 
 
 #align(center)[
   #v(4pt)
-  #text(8pt)[TABLE II\ #smallcaps[BẢNG THỐNG KÊ HIỆU NĂNG ĐO ĐẠC THỰC TẾ TRONG PHÒNG TRỌ]]
+  #text(8pt)[TABLE II]\
+  #text(8pt)[#smallcaps[Bảng Thống Kê Hiệu Năng Đo Đạc Thực Tế Trong Phòng Trọ]]
   #v(2pt)
   #set text(8pt)
   #table(
     columns: (1.3fr, 1fr, 1fr),
     inset: (x: 4pt, y: 3.5pt),
-    stroke: none,
-    table.hline(stroke: 1pt),
+    stroke: 0.5pt + black,
     table.header(
       [*Chỉ số hiệu năng*], [*HTTP POST*], [*MQTT (QoS 1)*]
     ),
-    table.hline(stroke: 0.5pt),
     [Tổng số gói tin thực nghiệm], [50], [50],
     [Tỉ lệ thành công (PDR)], [*100.0%*], [*100.0%*],
     [Độ trễ trung bình (Mean RTT)], [584.67 ms], [*264.43 ms*],
     [Độ trễ trung vị (Median RTT)], [583.42 ms], [*260.24 ms*],
     [Độ lệch chuẩn ($sigma$)], [13.06 ms], [*18.38 ms*],
     [Phân vị 95% (P95 RTT)], [600.38 ms], [*280.14 ms*],
-    [Overhead trung bình / gói], [~350 Bytes], [*~4 Bytes*],
-    table.hline(stroke: 1pt)
+    [Overhead trung bình / gói], [~350 Bytes], [*~4 Bytes*]
   )
   #v(3pt)
 ]

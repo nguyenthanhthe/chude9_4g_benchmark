@@ -11,7 +11,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-# Strict IEEE Typography Configuration
+# Strict IEEE Typography & Journal Standards (Fig. 1 IEEE-EIT Template)
 plt.rcParams['font.family'] = 'serif'
 plt.rcParams['font.serif'] = ['Times New Roman', 'DejaVu Serif']
 plt.rcParams['font.size'] = 8.5
@@ -24,6 +24,14 @@ plt.rcParams['figure.dpi'] = 300
 plt.rcParams['lines.linewidth'] = 1.1
 plt.rcParams['lines.markersize'] = 3.5
 plt.rcParams['mathtext.fontset'] = 'stix'
+plt.rcParams['xtick.direction'] = 'in'
+plt.rcParams['ytick.direction'] = 'in'
+plt.rcParams['xtick.top'] = True
+plt.rcParams['ytick.right'] = True
+plt.rcParams['xtick.major.size'] = 4.0
+plt.rcParams['ytick.major.size'] = 4.0
+plt.rcParams['axes.linewidth'] = 1.0
+plt.rcParams['axes.edgecolor'] = 'black'
 
 def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -192,7 +200,7 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     print(f"[+] Da cap nhat can bang hoan hao: {fig0_path}")
 
     # -------------------------------------------------------------
-    # FIG 2: BOX PLOT (LATENCY DISTRIBUTION) - Zero Overlap
+    # FIG 2: BOX PLOT (LATENCY DISTRIBUTION) - Pure IEEE Journal Style
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(3.46, 1.75))
     data_to_plot = [
@@ -200,28 +208,37 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
         df_valid[df_valid['protocol'] == 'MQTT']['latency_ms'].values
     ]
     box = ax.boxplot(data_to_plot, patch_artist=True, tick_labels=['HTTP POST', 'MQTT (QoS 1)'],
-                     widths=0.40,
-                     medianprops=dict(color="#0f172a", linewidth=1.2),
-                     flierprops=dict(marker='o', markersize=2.5, alpha=0.35, markerfacecolor='#475569'))
+                     widths=0.38,
+                     medianprops=dict(color="#000000", linewidth=1.2),
+                     flierprops=dict(marker='o', markersize=2.5, alpha=0.4, markerfacecolor='#000000', markeredgecolor='#000000'))
     
-    colors = ['#e2e8f0', '#dcfce7']
-    edge_colors = ['#475569', '#15803d']
+    # Classic IEEE Shades
+    colors = ['#f1f5f9', '#dcfce7']
+    edge_colors = ['#000000', '#000000']
     for patch, c, ec in zip(box['boxes'], colors, edge_colors):
         patch.set_facecolor(c)
         patch.set_edgecolor(ec)
         patch.set_linewidth(1.0)
+    for whisker in box['whiskers']:
+        whisker.set_color('#000000')
+        whisker.set_linewidth(1.0)
+    for cap in box['caps']:
+        cap.set_color('#000000')
+        cap.set_linewidth(1.0)
 
-    ax.set_ylabel("Độ Trễ RTT (ms)")
-    ax.grid(axis='y', linestyle=':', color='#cbd5e1', linewidth=0.7)
-    ax.set_axisbelow(True)
+    ax.set_ylabel("Độ Trễ Round-Trip RTT (ms)")
+    ax.tick_params(direction='in', top=True, right=True, length=3.5)
+    for spine in ax.spines.values():
+        spine.set_color('black')
+        spine.set_linewidth(1.0)
 
-    # Offset annotations cleanly above boxes with clear spacing
+    # Offset annotations cleanly above boxes
     ax.text(1, 622, f"Mean: {stats['HTTP']['mean_ms']:.1f} ms",
-            ha='center', fontsize=7.2, weight='bold', color='#1e293b',
-            bbox=dict(boxstyle="round,pad=0.25", fc="#ffffff", ec="#cbd5e1", lw=0.6))
+            ha='center', fontsize=7.0, weight='bold', color='#000000',
+            bbox=dict(boxstyle="square,pad=0.2", fc="#ffffff", ec="#000000", lw=0.6))
     ax.text(2, 315, f"Mean: {stats['MQTT']['mean_ms']:.1f} ms",
-            ha='center', fontsize=7.2, weight='bold', color='#15803d',
-            bbox=dict(boxstyle="round,pad=0.25", fc="#ffffff", ec="#86efac", lw=0.6))
+            ha='center', fontsize=7.0, weight='bold', color='#15803d',
+            bbox=dict(boxstyle="square,pad=0.2", fc="#ffffff", ec="#15803d", lw=0.6))
 
     ax.set_ylim(180, 710)
     fig.tight_layout(pad=0.2)
@@ -231,22 +248,25 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     print(f"[+] Da cap nhat: {fig1_path}")
 
     # -------------------------------------------------------------
-    # FIG 3: TIME-SERIES JITTER ANALYSIS - IEEE Clean Style
+    # FIG 3: TIME-SERIES JITTER ANALYSIS - Pure IEEE Journal Style
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(3.46, 1.65))
     http_sub = df_valid[df_valid['protocol'] == 'HTTP']
     mqtt_sub = df_valid[df_valid['protocol'] == 'MQTT']
 
     ax.plot(http_sub['seq'], http_sub['latency_ms'], label='HTTP POST (200 OK)',
-            color='#2563eb', linewidth=0.9, alpha=0.9)
+            color='#1d4ed8', linewidth=1.0, alpha=0.9)
     ax.plot(mqtt_sub['seq'], mqtt_sub['latency_ms'], label='MQTT QoS 1 (PUBACK)',
-            color='#16a34a', linewidth=0.9, alpha=0.9)
+            color='#15803d', linewidth=1.0, alpha=0.9)
 
     ax.set_xlabel("Chỉ Số Gói Tin (Sequence Index)")
-    ax.set_ylabel("Độ Trễ RTT (ms)")
-    ax.legend(loc='upper right', framealpha=0.9, edgecolor='#e2e8f0', fontsize=7)
-    ax.grid(True, linestyle=':', color='#cbd5e1', linewidth=0.7)
-    ax.set_axisbelow(True)
+    ax.set_ylabel("Độ Trễ Round-Trip RTT (ms)")
+    ax.tick_params(direction='in', top=True, right=True, length=3.5)
+    for spine in ax.spines.values():
+        spine.set_color('black')
+        spine.set_linewidth(1.0)
+
+    ax.legend(loc='upper right', framealpha=1.0, edgecolor='black', facecolor='white', fancybox=False, fontsize=7.0)
     ax.set_ylim(200, 680)
 
     fig.tight_layout(pad=0.2)
@@ -256,11 +276,11 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     print(f"[+] Da cap nhat: {fig2_path}")
 
     # -------------------------------------------------------------
-    # FIG 4: CDF LATENCY - IEEE Clean Style
+    # FIG 4: CDF LATENCY - Pure IEEE Journal Style
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(3.46, 1.65))
-    for proto, color, label in [('HTTP', '#2563eb', 'HTTP (Median: 583.4 ms)'), 
-                                ('MQTT', '#16a34a', 'MQTT (Median: 260.2 ms)')]:
+    for proto, color, label in [('HTTP', '#1d4ed8', 'HTTP (Trung vị: 583.4 ms)'), 
+                                ('MQTT', '#15803d', 'MQTT (Trung vị: 260.2 ms)')]:
         sub_lat = np.sort(df_valid[df_valid['protocol'] == proto]['latency_ms'].values)
         if len(sub_lat) > 0:
             cdf = np.arange(1, len(sub_lat) + 1) / len(sub_lat)
@@ -268,9 +288,12 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
 
     ax.set_xlabel("Độ Trễ Round-Trip RTT (ms)")
     ax.set_ylabel("Xác Suất Tích Lũy P(RTT ≤ t)")
-    ax.legend(loc='lower right', framealpha=0.9, edgecolor='#e2e8f0', fontsize=7)
-    ax.grid(True, linestyle=':', color='#cbd5e1', linewidth=0.7)
-    ax.set_axisbelow(True)
+    ax.tick_params(direction='in', top=True, right=True, length=3.5)
+    for spine in ax.spines.values():
+        spine.set_color('black')
+        spine.set_linewidth(1.0)
+
+    ax.legend(loc='lower right', framealpha=1.0, edgecolor='black', facecolor='white', fancybox=False, fontsize=7.0)
     ax.set_ylim(0, 1.05)
     ax.set_xlim(220, 660)
 
@@ -281,33 +304,36 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     print(f"[+] Da cap nhat: {fig3_path}")
 
     # -------------------------------------------------------------
-    # FIG 5: OVERHEAD COMPARISON - IEEE Clean Style
+    # FIG 5: OVERHEAD COMPARISON - Pure IEEE Journal Style
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(3.46, 1.75))
     protocols = ['HTTP (REST)', 'MQTT (QoS 1)']
     payload_sizes = [stats['HTTP']['avg_payload_bytes'], stats['MQTT']['avg_payload_bytes']]
     overhead_sizes = [stats['HTTP']['est_overhead_bytes'], stats['MQTT']['est_overhead_bytes']]
 
-    bar_width = 0.38
+    bar_width = 0.36
     indices = np.arange(len(protocols))
     p1 = ax.bar(indices, payload_sizes, bar_width, label='Payload Cảm Biến Hữu Ích',
-                color='#38bdf8', edgecolor='#0284c7', linewidth=0.8)
+                color='#94a3b8', edgecolor='black', linewidth=0.8)
     p2 = ax.bar(indices, overhead_sizes, bar_width, bottom=payload_sizes,
-                label='Tiêu Đề Giao Thức (Overhead)', color='#f87171', edgecolor='#dc2626', linewidth=0.8)
+                label='Tiêu Đề Giao Thức (Overhead)', color='#f87171', edgecolor='black', linewidth=0.8)
 
     ax.set_xticks(indices)
     ax.set_xticklabels(protocols)
-    ax.set_ylabel("Dung Lượng (Bytes / Gói)")
-    ax.legend(loc='upper right', framealpha=0.9, edgecolor='#e2e8f0', fontsize=7)
-    ax.grid(axis='y', linestyle=':', color='#cbd5e1', linewidth=0.7)
-    ax.set_axisbelow(True)
+    ax.set_ylabel("Dung Lượng Gói Tin (Bytes)")
+    ax.tick_params(direction='in', top=True, right=True, length=3.5)
+    for spine in ax.spines.values():
+        spine.set_color('black')
+        spine.set_linewidth(1.0)
+
+    ax.legend(loc='upper right', framealpha=1.0, edgecolor='black', facecolor='white', fancybox=False, fontsize=7.0)
 
     # Overhead annotations clearly above bars
     for i in range(len(protocols)):
         total = payload_sizes[i] + overhead_sizes[i]
         pct = (overhead_sizes[i] / total) * 100
-        ax.text(i, total + 12, f"{pct:.1f}% ({int(total)} Bytes)",
-                ha='center', fontsize=7.0, weight='bold', color='#1e293b')
+        ax.text(i, total + 12, f"{pct:.1f}% ({int(total)} B)",
+                ha='center', fontsize=7.0, weight='bold', color='#000000')
 
     ax.set_ylim(0, 520)
     fig.tight_layout(pad=0.2)
