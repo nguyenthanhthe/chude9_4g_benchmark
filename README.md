@@ -1,9 +1,10 @@
 # Đồ án Mạng không dây - Chủ đề 9: So sánh hiệu năng truyền dữ liệu 4G bằng HTTP và MQTT
 
 **Trường Đại học Công nghệ – Đại học Quốc gia Hà Nội (VNU-UET)**  
-**Khoa Công nghệ Thông tin – Bộ môn Mạng và Truyền thông Máy tính**  
+**Khoa Điện tử Viễn thông – Bộ môn Mạng và Truyền thông**  
 **Học phần:** Mạng không dây  
 **Giảng viên hướng dẫn:** ThS./TS. Lâm Sinh Công  
+**Quy chuẩn bài báo:** Theo mẫu chuẩn `IEEE-EIT-Paper_template.pdf` (2 cột, font Times New Roman, cỡ 14pt)  
 
 ---
 
