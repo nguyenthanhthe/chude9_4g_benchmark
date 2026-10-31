@@ -17,6 +17,7 @@ def parse_args():
     parser.add_argument("--baud", type=int, default=115200, help="Baudrate (default: 115200)")
     parser.add_argument("--packets", type=int, default=50, help="So goi tin moi giao thuc (default: 50)")
     parser.add_argument("--interval", type=float, default=0.3, help="Khoang nghi giua cac goi tin (giay)")
+    parser.add_argument("--location", default="Phòng trọ", help="Ten dia diem do dac (default: Phòng trọ)")
     parser.add_argument("--output", default="results_indoor.csv", help="Ten file output CSV")
     parser.add_argument("--protocol", choices=["all", "http", "mqtt"], default="all", help="Giao thuc can do")
     parser.add_argument("--broker", default="broker.emqx.io", help="MQTT Broker host")
@@ -24,12 +25,15 @@ def parse_args():
     return parser.parse_args()
 
 class SIMBenchmark:
-    def __init__(self, port, baud, output_file):
+    def __init__(self, port, baud, output_file, location="Phòng trọ"):
         self.port = port
         self.baud = baud
         self.output_file = output_file
+        self.location = location
         self.ser = None
         self.current_rssi = 18
+        self.current_cell_id = "N/A"
+        self.current_band = "LTE"
 
     def connect(self):
         print(f"[SERIAL] Ket noi toi {self.port} tai baudrate {self.baud}...")
@@ -102,6 +106,18 @@ class SIMBenchmark:
 
         ip_resp = self.send_cmd("AT+IPADDR", timeout=2.0)
         print(f"[*] Dia chi IP 4G: {ip_resp.strip()}")
+
+        cpsi = self.send_cmd("AT+CPSI?", timeout=2.0)
+        if "+CPSI:" in cpsi:
+            try:
+                line = [l for l in cpsi.split('\n') if '+CPSI:' in l][0]
+                parts = line.split(':')[1].split(',')
+                if len(parts) >= 5:
+                    self.current_cell_id = parts[4].strip()
+                    self.current_band = parts[6].strip() if len(parts) > 6 else "LTE"
+                    print(f"[*] Thong tin tram BTS ({self.location}): Cell ID = {self.current_cell_id} | Band = {self.current_band}")
+            except Exception:
+                pass
 
     def _setup_http(self, url):
         self.send_cmd("AT+HTTPTERM", timeout=1.0)
@@ -281,8 +297,8 @@ class SIMBenchmark:
         with open(self.output_file, mode='a', newline='', encoding='utf-8') as f:
             writer = csv.writer(f)
             if not file_exists:
-                writer.writerow(["seq", "protocol", "payload_bytes", "latency_ms", "rssi", "status", "retry_count", "timestamp"])
-            writer.writerow([seq, protocol, payload_bytes, latency_ms, rssi, status, retry_count, int(time.time())])
+                writer.writerow(["seq", "protocol", "payload_bytes", "latency_ms", "rssi", "status", "retry_count", "timestamp", "location", "cell_id"])
+            writer.writerow([seq, protocol, payload_bytes, latency_ms, rssi, status, retry_count, int(time.time()), self.location, self.current_cell_id])
 
     def close(self):
         if self.ser and self.ser.is_open:
@@ -297,10 +313,11 @@ def main():
     print("=" * 65)
     print("  CHUONG TRINH BENCHMARK THUC NGHIEM 4G LTE: HTTP VS MQTT")
     print(f"  So goi tin: {args.packets} goi moi giao thuc")
+    print(f"  Dia diem do dac: {args.location}")
     print(f"  File log CSV: {out_path}")
     print("=" * 65)
 
-    bench = SIMBenchmark(args.port, args.baud, out_path)
+    bench = SIMBenchmark(args.port, args.baud, out_path, location=args.location)
     try:
         bench.connect()
         bench.init_network()

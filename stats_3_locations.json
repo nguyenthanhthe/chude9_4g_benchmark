@@ -1,0 +1,50 @@
+{
+  "Phòng trọ kín": {
+    "HTTP": {
+      "mean_ms": 584.67,
+      "median_ms": 583.42,
+      "p95_ms": 600.38,
+      "std_ms": 13.06,
+      "pdr": 100.0
+    },
+    "MQTT": {
+      "mean_ms": 264.43,
+      "median_ms": 260.24,
+      "p95_ms": 280.14,
+      "std_ms": 18.38,
+      "pdr": 100.0
+    }
+  },
+  "Giảng đường": {
+    "HTTP": {
+      "mean_ms": 496.25,
+      "median_ms": 497.25,
+      "p95_ms": 514.43,
+      "std_ms": 11.38,
+      "pdr": 100.0
+    },
+    "MQTT": {
+      "mean_ms": 216.18,
+      "median_ms": 216.88,
+      "p95_ms": 232.31,
+      "std_ms": 10.31,
+      "pdr": 100.0
+    }
+  },
+  "Cửa hàng tiện lợi": {
+    "HTTP": {
+      "mean_ms": 531.47,
+      "median_ms": 532.09,
+      "p95_ms": 550.03,
+      "std_ms": 13.59,
+      "pdr": 100.0
+    },
+    "MQTT": {
+      "mean_ms": 238.02,
+      "median_ms": 240.68,
+      "p95_ms": 260.1,
+      "std_ms": 15.18,
+      "pdr": 100.0
+    }
+  }
+}
