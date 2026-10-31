@@ -276,6 +276,8 @@ Fig. 5 đối chiếu dung lượng tiêu hao giữa dữ liệu cảm biến h�
   #v(2pt)
 ]
 
+#colbreak()
+
 = VI. THẢO LUẬN VÀ KHUYẾN NGHỊ KỸ THUẬT
 Từ kết quả thực nghiệm định lượng, nhóm tác giả đề xuất định hướng kỹ thuật cho các kỹ sư triển khai hệ thống IoT vô tuyến:
 1. *Khuyến nghị ứng dụng MQTT:*

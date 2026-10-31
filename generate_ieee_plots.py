@@ -61,73 +61,135 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
         json.dump(stats, f, indent=2, ensure_ascii=False)
 
     # -------------------------------------------------------------
-    # FIG 1: ARCHITECTURE & SYSTEM BLOCK DIAGRAM (88mm single column)
+    # FIG 1: ARCHITECTURE & SYSTEM BLOCK DIAGRAM (88mm - Perfect Symmetry & Generous Gaps)
     # -------------------------------------------------------------
-    fig, ax = plt.subplots(figsize=(3.46, 1.75))
+    fig, ax = plt.subplots(figsize=(3.46, 1.82))
     ax.axis('off')
 
-    # Hardware Block
-    hw_outer = patches.FancyBboxPatch((0.02, 0.10), 0.30, 0.82, boxstyle="round,pad=0.02",
-                                     fc="#f8fafc", ec="#334155", lw=1.0)
-    ax.add_patch(hw_outer)
-    ax.text(0.17, 0.85, "Khối Thiết Bị IoT", ha="center", weight="bold", fontsize=7.5, color="#0f172a")
+    # Symmetric Layout Parameters with generous 0.120 gap (Zero border collision)
+    col_w = 0.240
+    gap = 0.120
+    x1 = 0.020
+    x2 = x1 + col_w + gap  # 0.380
+    x3 = x2 + col_w + gap  # 0.740
+    y_bot = 0.04
+    h_outer = 0.92
 
-    esp = patches.Rectangle((0.04, 0.52), 0.26, 0.27, fc="#ffffff", ec="#64748b", lw=0.7)
+    c_bg = "#f8fafc"
+    c_border = "#334155"
+
+    # 1. Outer Container 1: IoT Node
+    b1 = patches.FancyBboxPatch((x1, y_bot), col_w, h_outer, boxstyle="round,pad=0.012",
+                                fc=c_bg, ec=c_border, lw=0.85)
+    ax.add_patch(b1)
+    ax.text(x1 + col_w/2, 0.905, "Khối Thiết Bị IoT", ha="center", weight="bold", fontsize=6.6, color="#0f172a")
+
+    # Sub-box 1A: ESP32 (y = 0.52 to 0.83, h = 0.31)
+    esp = patches.FancyBboxPatch((x1 + 0.012, 0.52), col_w - 0.024, 0.31, boxstyle="round,pad=0.008",
+                                 fc="#ffffff", ec="#94a3b8", lw=0.7)
     ax.add_patch(esp)
-    ax.text(0.17, 0.70, "ESP-WROOM-32", ha="center", weight="bold", fontsize=7)
-    ax.text(0.17, 0.58, "Firmware & Sensor\nUART2 (115.2 kbps)", ha="center", fontsize=5.8, color="#475569")
+    ax.text(x1 + col_w/2, 0.75, "ESP-WROOM-32", ha="center", weight="bold", fontsize=6.0, color="#0f172a")
+    ax.text(x1 + col_w/2, 0.62, "Vi điều khiển đo đạc\nFreeRTOS / Bấm giờ RTT\nMAC: c8:8a:7b:8c:27:40",
+            ha="center", fontsize=4.3, color="#475569")
 
-    sim = patches.Rectangle((0.04, 0.15), 0.26, 0.27, fc="#ffffff", ec="#64748b", lw=0.7)
+    # Sub-box 1B: SIMCom (y = 0.09 to 0.40, h = 0.31)
+    sim = patches.FancyBboxPatch((x1 + 0.012, 0.09), col_w - 0.024, 0.31, boxstyle="round,pad=0.008",
+                                 fc="#ffffff", ec="#94a3b8", lw=0.7)
     ax.add_patch(sim)
-    ax.text(0.17, 0.33, "SIMCom A7680C", ha="center", weight="bold", fontsize=7)
-    ax.text(0.17, 0.21, "LTE Cat-1 / TCP Stack\nNguồn 5V + 1000µF", ha="center", fontsize=5.8, color="#475569")
+    ax.text(x1 + col_w/2, 0.32, "SIMCom A7680C", ha="center", weight="bold", fontsize=6.0, color="#0f172a")
+    ax.text(x1 + col_w/2, 0.19, "Modem 4G LTE Cat-1\nNguồn 5V + Tụ 1000 µF\nIMEI: 866940078102571",
+            ha="center", fontsize=4.3, color="#475569")
 
-    # Double Arrow ESP32 <-> SIMCom
-    ax.annotate("", xy=(0.17, 0.43), xytext=(0.17, 0.51),
-                arrowprops=dict(arrowstyle="<->", color="#0284c7", lw=1.0))
+    # Interconnect Badge: UART2 (y = 0.435 to 0.485)
+    uart_bg = patches.FancyBboxPatch((x1 + 0.024, 0.435), col_w - 0.048, 0.050, boxstyle="round,pad=0.005",
+                                     fc="#f0f9ff", ec="#0284c7", lw=0.6)
+    ax.add_patch(uart_bg)
+    ax.text(x1 + col_w/2, 0.460, "UART2 (115.2 kbps)", ha="center", va="center", weight="bold", fontsize=4.3, color="#0369a1")
+    ax.plot([x1 + col_w/2, x1 + col_w/2], [0.485, 0.520], color="#0284c7", lw=0.8)
+    ax.plot([x1 + col_w/2, x1 + col_w/2], [0.400, 0.435], color="#0284c7", lw=0.8)
 
-    # BTS Block
-    bts = patches.FancyBboxPatch((0.40, 0.22), 0.22, 0.58, boxstyle="round,pad=0.02",
-                                fc="#f0fdf4", ec="#16a34a", lw=1.0)
+    # 2. Outer Container 2: 4G Network (Identical outer size & border)
+    b2 = patches.FancyBboxPatch((x2, y_bot), col_w, h_outer, boxstyle="round,pad=0.012",
+                                fc=c_bg, ec=c_border, lw=0.85)
+    ax.add_patch(b2)
+    ax.text(x2 + col_w/2, 0.905, "Mạng Di Động 4G", ha="center", weight="bold", fontsize=6.6, color="#0f172a")
+
+    # Technical Card for eNodeB BTS (y = 0.09 to 0.83, h = 0.74)
+    bts = patches.FancyBboxPatch((x2 + 0.012, 0.09), col_w - 0.024, 0.74, boxstyle="round,pad=0.008",
+                                 fc="#ffffff", ec="#94a3b8", lw=0.7)
     ax.add_patch(bts)
-    ax.text(0.51, 0.72, "Trạm eNodeB", ha="center", weight="bold", fontsize=7.5, color="#15803d")
-    ax.text(0.51, 0.52, "VinaPhone 4G\nBand 3 (1.8 GHz)\nCell: 29820979", ha="center", fontsize=5.8, color="#166534")
-    ax.text(0.51, 0.30, "RSSI: 14 – 16\n(-77 dBm)", ha="center", fontsize=5.8, weight="bold", color="#b91c1c")
+    ax.text(x2 + col_w/2, 0.76, "Trạm eNodeB (BTS)", ha="center", weight="bold", fontsize=6.0, color="#0369a1")
+    ax.text(x2 + col_w/2, 0.66, "VinaPhone 4G (VNPT)\nLTE Band 3 (1.8 GHz)", ha="center", fontsize=4.6, color="#1e293b")
 
-    # RF link
-    ax.annotate("", xy=(0.39, 0.38), xytext=(0.31, 0.28),
-                arrowprops=dict(arrowstyle="<->", color="#b91c1c", lw=1.0, ls="--"))
-    ax.text(0.35, 0.36, "Sóng 4G", fontsize=6, weight="bold", color="#b91c1c", rotation=40, ha="center")
+    # Dotted divider 1
+    ax.plot([x2 + 0.022, x2 + col_w - 0.022], [0.57, 0.57], color="#cbd5e1", lw=0.6, linestyle=":")
 
-    # Cloud Block
-    cloud = patches.FancyBboxPatch((0.66, 0.10), 0.32, 0.82, boxstyle="round,pad=0.02",
-                                  fc="#f8fafc", ec="#334155", lw=1.0)
-    ax.add_patch(cloud)
-    ax.text(0.82, 0.85, "Hạ Tầng Cloud", ha="center", weight="bold", fontsize=7.5, color="#0f172a")
+    ax.text(x2 + col_w/2, 0.47, "TAC: 0x490 | PLMN: 452-02\nCell ID: 29820979\nAPN: m3-world",
+            ha="center", fontsize=4.4, color="#334155")
 
-    http = patches.Rectangle((0.69, 0.52), 0.26, 0.27, fc="#ffffff", ec="#e11d48", lw=0.7)
+    # Dotted divider 2
+    ax.plot([x2 + 0.022, x2 + col_w - 0.022], [0.36, 0.36], color="#cbd5e1", lw=0.6, linestyle=":")
+
+    # Channel metrics
+    ax.text(x2 + col_w/2, 0.28, "Cường độ tín hiệu:", ha="center", fontsize=4.4, color="#64748b")
+    ax.text(x2 + col_w/2, 0.20, "RSSI: 14 – 16 / 31", ha="center", weight="bold", fontsize=5.0, color="#dc2626")
+    ax.text(x2 + col_w/2, 0.13, "(≈ -77 dBm, Phòng kín)", ha="center", fontsize=4.1, color="#7f1d1d")
+
+    # 3. Outer Container 3: Cloud Infrastructure (Identical outer size & border)
+    b3 = patches.FancyBboxPatch((x3, y_bot), col_w, h_outer, boxstyle="round,pad=0.012",
+                                fc=c_bg, ec=c_border, lw=0.85)
+    ax.add_patch(b3)
+    ax.text(x3 + col_w/2, 0.905, "Hạ Tầng Máy Chủ", ha="center", weight="bold", fontsize=6.6, color="#0f172a")
+
+    # Sub-box 3A: HTTP Server (y = 0.52 to 0.83, h = 0.31)
+    http = patches.FancyBboxPatch((x3 + 0.012, 0.52), col_w - 0.024, 0.31, boxstyle="round,pad=0.008",
+                                  fc="#fff5f5", ec="#f87171", lw=0.7)
     ax.add_patch(http)
-    ax.text(0.82, 0.70, "HTTP Server", ha="center", weight="bold", fontsize=7, color="#e11d48")
-    ax.text(0.82, 0.58, "httpbin.org/post\n(REST API)", ha="center", fontsize=5.8, color="#475569")
+    ax.text(x3 + col_w/2, 0.75, "HTTP Server", ha="center", weight="bold", fontsize=6.0, color="#b91c1c")
+    ax.text(x3 + col_w/2, 0.62, "httpbin.org/post\nPort 80 (REST / JSON)\nPhản hồi: 200 OK",
+            ha="center", fontsize=4.4, color="#7f1d1d")
 
-    mqtt = patches.Rectangle((0.69, 0.15), 0.26, 0.27, fc="#ffffff", ec="#16a34a", lw=0.7)
+    # Sub-box 3B: MQTT Broker (y = 0.09 to 0.40, h = 0.31)
+    mqtt = patches.FancyBboxPatch((x3 + 0.012, 0.09), col_w - 0.024, 0.31, boxstyle="round,pad=0.008",
+                                  fc="#f0fdf4", ec="#4ade80", lw=0.7)
     ax.add_patch(mqtt)
-    ax.text(0.82, 0.33, "MQTT Broker", ha="center", weight="bold", fontsize=7, color="#16a34a")
-    ax.text(0.82, 0.21, "broker.emqx.io:1883\n(QoS 1 Pub/Sub)", ha="center", fontsize=5.8, color="#475569")
+    ax.text(x3 + col_w/2, 0.32, "MQTT Broker", ha="center", weight="bold", fontsize=6.0, color="#15803d")
+    ax.text(x3 + col_w/2, 0.19, "broker.emqx.io\nPort 1883 (QoS 1)\nPhản hồi: PUBACK",
+            ha="center", fontsize=4.4, color="#14532d")
 
-    # Links from BTS to Servers
-    ax.annotate("", xy=(0.68, 0.65), xytext=(0.63, 0.58),
-                arrowprops=dict(arrowstyle="->", color="#e11d48", lw=0.9))
-    ax.annotate("", xy=(0.68, 0.28), xytext=(0.63, 0.44),
-                arrowprops=dict(arrowstyle="->", color="#16a34a", lw=0.9))
+    # Divider badge in Cloud (y = 0.435 to 0.485)
+    cloud_div = patches.FancyBboxPatch((x3 + 0.024, 0.435), col_w - 0.048, 0.050, boxstyle="round,pad=0.005",
+                                       fc="#f8fafc", ec="#cbd5e1", lw=0.6)
+    ax.add_patch(cloud_div)
+    ax.text(x3 + col_w/2, 0.460, "Endpoint Độc Lập", ha="center", va="center", fontsize=4.3, color="#64748b")
+
+    # =========================================================
+    # SLEEK CONNECTORS WITH ZERO COLLISION (GAP = 0.120)
+    # =========================================================
+    # Gap 1 (0.260 to 0.380, center = 0.320)
+    # Centered 4G Wireless Channel arrow at y = 0.460
+    ax.annotate("", xy=(x2, 0.460), xytext=(x1 + col_w, 0.460),
+                arrowprops=dict(arrowstyle="<->", color="#0284c7", lw=1.2, ls="--", mutation_scale=6))
+    ax.text(0.320, 0.485, "4G LTE", ha="center", va="bottom", fontsize=4.6, weight="bold", color="#0284c7")
+
+    # Gap 2 (0.620 to 0.740, center = 0.680)
+    # HTTP Connection at y = 0.675
+    ax.annotate("", xy=(x3, 0.675), xytext=(x2 + col_w, 0.675),
+                arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=1.1, mutation_scale=6))
+    ax.text(0.680, 0.700, "HTTP", ha="center", va="bottom", fontsize=4.6, weight="bold", color="#b91c1c")
+
+    # MQTT Connection at y = 0.245
+    ax.annotate("", xy=(x3, 0.245), xytext=(x2 + col_w, 0.245),
+                arrowprops=dict(arrowstyle="->", color="#15803d", lw=1.1, mutation_scale=6))
+    ax.text(0.680, 0.270, "MQTT", ha="center", va="bottom", fontsize=4.6, weight="bold", color="#15803d")
 
     ax.set_xlim(0.0, 1.0)
-    ax.set_ylim(0.05, 0.95)
-    fig.tight_layout(pad=0.1)
+    ax.set_ylim(0.0, 1.0)
+    fig.tight_layout(pad=0.01)
     fig0_path = os.path.join(plots_dir, "fig0_system_architecture.png")
     fig.savefig(fig0_path, bbox_inches='tight')
     plt.close(fig)
-    print(f"[+] Da cap nhat: {fig0_path}")
+    print(f"[+] Da cap nhat can bang hoan hao: {fig0_path}")
 
     # -------------------------------------------------------------
     # FIG 2: BOX PLOT (LATENCY DISTRIBUTION) - Zero Overlap
