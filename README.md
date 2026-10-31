@@ -4,9 +4,30 @@
 **Khoa Điện tử Viễn thông – Bộ môn Mạng và Truyền thông**  
 **Học phần:** Mạng không dây  
 **Giảng viên hướng dẫn:** ThS./TS. Lâm Sinh Công  
-**Quy chuẩn bài báo:** Theo mẫu chuẩn `IEEE-EIT-Paper_template.pdf` (2 cột, font Times New Roman, cỡ 14pt)  
+**Quy chuẩn bài báo:** Theo chuẩn mẫu bài báo hội nghị quốc tế IEEE (`IEEE-EIT-Paper_template.pdf`): 2 cột cân đối (88mm column, 4mm gutter), font Times New Roman, phân bố cỡ chữ chuẩn Table I, bảng Booktabs không viền dọc.  
 
 ---
+
+## 📊 Trạng thái triển khai dự án (Implementation Roadmap)
+
+- [x] **Giai đoạn 1: Thiết kế phần cứng & Nạp Firmware ESP32** (Hoàn thành 100%)
+  - Đấu nối ESP-WROOM-32 với module SIMCom A7680C-LANS qua UART2 (`GPIO17` TX2, `GPIO16` RX2, tốc độ 115200 bps).
+  - Mắc tụ hóa $1000\mu\text{F}$ song song với đường nguồn VIN 5V triệt tiêu sụt áp RF.
+  - Nạp firmware cầu nối không độ trễ `firmware_esp32.ino` trên cổng `COM3`.
+- [x] **Giai đoạn 2: Đo đạc thực nghiệm 4G LTE trên mạng VinaPhone thực tế** (Hoàn thành 100%)
+  - Kịch bản tự động `run_benchmark.py` thực hiện đo đạc 100 gói tin (50 HTTP POST tới `httpbin.org/post` và 50 MQTT QoS 1 tới `broker.emqx.io:1883`).
+  - Dữ liệu đo đạc trực tiếp trong phòng trọ ($RSSI = 14 \sim 16/31$, E-UTRAN Cell ID `29820979`, LTE Band 3 1800 MHz).
+  - Toàn bộ kết quả lưu trữ minh bạch tại `results_indoor.csv`.
+- [x] **Giai đoạn 3: Xử lý số liệu & Đồ thị chuẩn IEEE** (Hoàn thành 100%)
+  - Module `plot_results.py` / `generate_ieee_plots.py` phân tích thống kê đầy đủ: Mean, Median, P95, Std Dev, Overhead.
+  - Xuất 5 hình ảnh chất lượng cao vào `plots/`: Sơ đồ kiến trúc (Fig. 1), Boxplot RTT (Fig. 2), Jitter theo thời gian (Fig. 3), Hàm CDF (Fig. 4), So sánh Overhead (Fig. 5).
+- [x] **Giai đoạn 4: Soạn thảo Bài báo Khoa học chuẩn IEEE** (Hoàn thành 100%)
+  - Báo cáo định dạng chuẩn IEEE Conference Paper (`bao_cao_chude9.typ` $\to$ `bao_cao_chude9.pdf`).
+  - Đúng tỷ lệ A4, font Times New Roman, cấu trúc chuẩn hóa, cân đối đúng 3 trang đầy đặn.
+- [x] **Giai đoạn 5: Hệ thống Bằng chứng Chống Giả mạo AI** (Hoàn thành 100%)
+  - Hồ sơ xác thực `VERIFICATION_EVIDENCE.md` công bố đầy đủ eFuse MAC chip, IMEI, trạm phát eNodeB.
+  - Kịch bản `demo_live.py` sẵn sàng chạy biểu diễn trực tiếp trong 10 giây tại bàn chấm thi.
+- [ ] **Giai đoạn 6: Báo cáo & Bảo vệ trước Giảng viên** (Sẵn sàng thực hiện)
 
 ## 👥 Thành viên nhóm thực hiện
 
