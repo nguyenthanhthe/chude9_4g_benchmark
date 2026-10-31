@@ -242,8 +242,10 @@ Số liệu đo đạc thực nghiệm từ 100 gói tin (50 gói HTTP POST và 
   #v(2pt)
 ]
 
+#colbreak()
+
 == B. Đánh giá tính ổn định theo thời gian (Jitter)
-Fig. 3 biểu diễn biến thiên độ trễ của từng gói tin theo chuỗi phát liên tục. Cả hai giao thức đều thể hiện tính ổn định cao trong điều kiện phòng trọ kín, không xảy ra hiện tượng rớt mạng hay truyền lại (100% PDR). Tuy nhiên, MQTT luôn giữ khoảng cách cách biệt ở dải dưới 280 ms, trong khi HTTP luôn dao động ở dải 560 -- 600 ms.
+Fig. 3 biểu diễn biến thiên độ trễ của từng gói tin theo chuỗi phát liên tục. Cả hai giao thức đều thể hiện tính ổn định cao trong điều kiện phòng trọ kín, không xảy ra hiện tượng rớt mạng hay truyền lại (100% PDR). Tuy nhiên, MQTT luôn duy trì độ trễ ổn định ở dải dưới 280 ms, trong khi HTTP dao động trong dải 560 -- 600 ms.
 
 #align(center)[
   #v(1pt)
@@ -264,9 +266,7 @@ Hàm phân phối tích lũy thực nghiệm (CDF) trên Fig. 4 minh chứng: 10
 ]
 
 == C. Đánh giá chi phí tiêu hao băng thông (Overhead)
-Fig. 5 so sánh dung lượng tiêu hao cho phần tiêu đề giao thức so với tải trọng cảm biến hữu ích ($approx 52" Bytes"$).
-- Với MQTT, tỷ lệ dữ liệu hữu ích đạt trên $93.8%$, chỉ tiêu tốn khoảng $6.2%$ dung lượng cho phần tiêu đề điều khiển.
-- Với HTTP, tiêu đề văn bản chiếm tới hơn $85.2%$ tổng dung lượng truyền qua sóng 4G. Đối với các nút mạng IoT vận hành bằng pin và SIM di động bị giới hạn cước dữ liệu, sử dụng HTTP sẽ tiêu hao tài nguyên nhanh gấp gần 8 lần so với MQTT.
+Fig. 5 đối chiếu dung lượng tiêu hao giữa dữ liệu cảm biến hữu ích và phần tiêu đề điều khiển tầng ứng dụng. Đối với MQTT, tỷ lệ dữ liệu hữu ích đạt 93.8%, phần tiêu đề nhị phân cố định chỉ chiếm 6.2%. Ngược lại, khối Request Header dạng văn bản của HTTP chiếm tới 85.2% tổng dung lượng truyền qua sóng 4G. Đối với các nút IoT vận hành bằng pin và SIM di động bị giới hạn lưu lượng, HTTP làm tiêu hao tài nguyên nhanh gấp gần 8 lần so với MQTT.
 
 #align(center)[
   #v(1pt)

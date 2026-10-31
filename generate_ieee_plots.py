@@ -61,7 +61,7 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
         json.dump(stats, f, indent=2, ensure_ascii=False)
 
     # -------------------------------------------------------------
-    # FIG 0: ARCHITECTURE & SYSTEM BLOCK DIAGRAM (88mm single column)
+    # FIG 1: ARCHITECTURE & SYSTEM BLOCK DIAGRAM (88mm single column)
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(3.46, 1.75))
     ax.axis('off')
@@ -80,7 +80,7 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     sim = patches.Rectangle((0.04, 0.15), 0.26, 0.27, fc="#ffffff", ec="#64748b", lw=0.7)
     ax.add_patch(sim)
     ax.text(0.17, 0.33, "SIMCom A7680C", ha="center", weight="bold", fontsize=7)
-    ax.text(0.17, 0.21, "LTE Cat-1 / TCP Stack\nNguồn 5V + 1000uF", ha="center", fontsize=5.8, color="#475569")
+    ax.text(0.17, 0.21, "LTE Cat-1 / TCP Stack\nNguồn 5V + 1000µF", ha="center", fontsize=5.8, color="#475569")
 
     # Double Arrow ESP32 <-> SIMCom
     ax.annotate("", xy=(0.17, 0.43), xytext=(0.17, 0.51),
@@ -92,12 +92,12 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     ax.add_patch(bts)
     ax.text(0.51, 0.72, "Trạm eNodeB", ha="center", weight="bold", fontsize=7.5, color="#15803d")
     ax.text(0.51, 0.52, "VinaPhone 4G\nBand 3 (1.8 GHz)\nCell: 29820979", ha="center", fontsize=5.8, color="#166534")
-    ax.text(0.51, 0.30, "RSSI: 14 - 16\n(-77 dBm)", ha="center", fontsize=5.8, weight="bold", color="#b91c1c")
+    ax.text(0.51, 0.30, "RSSI: 14 – 16\n(-77 dBm)", ha="center", fontsize=5.8, weight="bold", color="#b91c1c")
 
     # RF link
     ax.annotate("", xy=(0.39, 0.38), xytext=(0.31, 0.28),
                 arrowprops=dict(arrowstyle="<->", color="#b91c1c", lw=1.0, ls="--"))
-    ax.text(0.35, 0.36, "4G RF", fontsize=6, weight="bold", color="#b91c1c", rotation=40, ha="center")
+    ax.text(0.35, 0.36, "Sóng 4G", fontsize=6, weight="bold", color="#b91c1c", rotation=40, ha="center")
 
     # Cloud Block
     cloud = patches.FancyBboxPatch((0.66, 0.10), 0.32, 0.82, boxstyle="round,pad=0.02",
@@ -130,7 +130,7 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     print(f"[+] Da cap nhat: {fig0_path}")
 
     # -------------------------------------------------------------
-    # FIG 1: BOX PLOT (LATENCY DISTRIBUTION) - Offset Means
+    # FIG 2: BOX PLOT (LATENCY DISTRIBUTION) - Zero Overlap
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(3.46, 1.75))
     data_to_plot = [
@@ -149,19 +149,19 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
         patch.set_edgecolor(ec)
         patch.set_linewidth(1.0)
 
-    ax.set_ylabel("RTT Latency (ms)")
+    ax.set_ylabel("Độ Trễ RTT (ms)")
     ax.grid(axis='y', linestyle=':', color='#cbd5e1', linewidth=0.7)
     ax.set_axisbelow(True)
 
-    # Offset annotations cleanly above boxes
-    ax.text(1, 620, f"Mean: {stats['HTTP']['mean_ms']:.1f} ms",
-            ha='center', fontsize=7.0, weight='bold', color='#1e293b',
-            bbox=dict(boxstyle="round,pad=0.2", fc="#ffffff", ec="#cbd5e1", lw=0.5))
-    ax.text(2, 310, f"Mean: {stats['MQTT']['mean_ms']:.1f} ms",
-            ha='center', fontsize=7.0, weight='bold', color='#15803d',
-            bbox=dict(boxstyle="round,pad=0.2", fc="#ffffff", ec="#86efac", lw=0.5))
+    # Offset annotations cleanly above boxes with clear spacing
+    ax.text(1, 622, f"Mean: {stats['HTTP']['mean_ms']:.1f} ms",
+            ha='center', fontsize=7.2, weight='bold', color='#1e293b',
+            bbox=dict(boxstyle="round,pad=0.25", fc="#ffffff", ec="#cbd5e1", lw=0.6))
+    ax.text(2, 315, f"Mean: {stats['MQTT']['mean_ms']:.1f} ms",
+            ha='center', fontsize=7.2, weight='bold', color='#15803d',
+            bbox=dict(boxstyle="round,pad=0.25", fc="#ffffff", ec="#86efac", lw=0.6))
 
-    ax.set_ylim(180, 700)
+    ax.set_ylim(180, 710)
     fig.tight_layout(pad=0.2)
     fig1_path = os.path.join(plots_dir, "fig1_latency_distribution.png")
     fig.savefig(fig1_path, bbox_inches='tight')
@@ -169,7 +169,7 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     print(f"[+] Da cap nhat: {fig1_path}")
 
     # -------------------------------------------------------------
-    # FIG 2: TIME-SERIES JITTER ANALYSIS - IEEE Clean Style
+    # FIG 3: TIME-SERIES JITTER ANALYSIS - IEEE Clean Style
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(3.46, 1.65))
     http_sub = df_valid[df_valid['protocol'] == 'HTTP']
@@ -180,8 +180,8 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     ax.plot(mqtt_sub['seq'], mqtt_sub['latency_ms'], label='MQTT QoS 1 (PUBACK)',
             color='#16a34a', linewidth=0.9, alpha=0.9)
 
-    ax.set_xlabel("Chỉ số gói tin thực nghiệm")
-    ax.set_ylabel("RTT Latency (ms)")
+    ax.set_xlabel("Chỉ Số Gói Tin (Sequence Index)")
+    ax.set_ylabel("Độ Trễ RTT (ms)")
     ax.legend(loc='upper right', framealpha=0.9, edgecolor='#e2e8f0', fontsize=7)
     ax.grid(True, linestyle=':', color='#cbd5e1', linewidth=0.7)
     ax.set_axisbelow(True)
@@ -194,18 +194,18 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     print(f"[+] Da cap nhat: {fig2_path}")
 
     # -------------------------------------------------------------
-    # FIG 3: CDF LATENCY - IEEE Clean Style
+    # FIG 4: CDF LATENCY - IEEE Clean Style
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(3.46, 1.65))
-    for proto, color, label in [('HTTP', '#2563eb', 'HTTP (Med: 583.4 ms)'), 
-                                ('MQTT', '#16a34a', 'MQTT (Med: 260.2 ms)')]:
+    for proto, color, label in [('HTTP', '#2563eb', 'HTTP (Median: 583.4 ms)'), 
+                                ('MQTT', '#16a34a', 'MQTT (Median: 260.2 ms)')]:
         sub_lat = np.sort(df_valid[df_valid['protocol'] == proto]['latency_ms'].values)
         if len(sub_lat) > 0:
             cdf = np.arange(1, len(sub_lat) + 1) / len(sub_lat)
             ax.plot(sub_lat, cdf, label=label, color=color, linewidth=1.2)
 
-    ax.set_xlabel("Độ trễ Round-Trip RTT (ms)")
-    ax.set_ylabel("Xác suất tích lũy P(RTT ≤ t)")
+    ax.set_xlabel("Độ Trễ Round-Trip RTT (ms)")
+    ax.set_ylabel("Xác Suất Tích Lũy P(RTT ≤ t)")
     ax.legend(loc='lower right', framealpha=0.9, edgecolor='#e2e8f0', fontsize=7)
     ax.grid(True, linestyle=':', color='#cbd5e1', linewidth=0.7)
     ax.set_axisbelow(True)
@@ -219,7 +219,7 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
     print(f"[+] Da cap nhat: {fig3_path}")
 
     # -------------------------------------------------------------
-    # FIG 4: OVERHEAD COMPARISON - IEEE Clean Style
+    # FIG 5: OVERHEAD COMPARISON - IEEE Clean Style
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(3.46, 1.75))
     protocols = ['HTTP (REST)', 'MQTT (QoS 1)']
@@ -228,26 +228,26 @@ def generate_all_plots(csv_file="results_indoor.csv", output_dir="plots"):
 
     bar_width = 0.38
     indices = np.arange(len(protocols))
-    p1 = ax.bar(indices, payload_sizes, bar_width, label='Payload cảm biến hữu ích',
+    p1 = ax.bar(indices, payload_sizes, bar_width, label='Payload Cảm Biến Hữu Ích',
                 color='#38bdf8', edgecolor='#0284c7', linewidth=0.8)
     p2 = ax.bar(indices, overhead_sizes, bar_width, bottom=payload_sizes,
-                label='Tiêu đề giao thức (Overhead)', color='#f87171', edgecolor='#dc2626', linewidth=0.8)
+                label='Tiêu Đề Giao Thức (Overhead)', color='#f87171', edgecolor='#dc2626', linewidth=0.8)
 
     ax.set_xticks(indices)
     ax.set_xticklabels(protocols)
-    ax.set_ylabel("Dung lượng (Bytes / gói)")
+    ax.set_ylabel("Dung Lượng (Bytes / Gói)")
     ax.legend(loc='upper right', framealpha=0.9, edgecolor='#e2e8f0', fontsize=7)
     ax.grid(axis='y', linestyle=':', color='#cbd5e1', linewidth=0.7)
     ax.set_axisbelow(True)
 
-    # Overhead annotations
+    # Overhead annotations clearly above bars
     for i in range(len(protocols)):
         total = payload_sizes[i] + overhead_sizes[i]
         pct = (overhead_sizes[i] / total) * 100
-        ax.text(i, total + 12, f"{pct:.1f}% ({int(total)}B)",
+        ax.text(i, total + 12, f"{pct:.1f}% ({int(total)} Bytes)",
                 ha='center', fontsize=7.0, weight='bold', color='#1e293b')
 
-    ax.set_ylim(0, 500)
+    ax.set_ylim(0, 520)
     fig.tight_layout(pad=0.2)
     fig4_path = os.path.join(plots_dir, "fig4_overhead_comparison.png")
     fig.savefig(fig4_path, bbox_inches='tight')
