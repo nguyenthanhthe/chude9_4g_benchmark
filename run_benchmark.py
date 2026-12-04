@@ -11,14 +11,28 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
+def get_auto_port():
+    try:
+        import serial.tools.list_ports as lp
+        ports = list(lp.comports())
+        for p in ports:
+            hwid = getattr(p, 'hwid', '').upper()
+            desc = getattr(p, 'description', '').upper()
+            if 'BTHENUM' not in hwid and ('USB' in desc or 'CH340' in desc or 'CP210' in desc or 'SERIAL' in desc):
+                return p.device
+    except Exception:
+        pass
+    return "COM5"
+
 def parse_args():
+    default_port = get_auto_port()
     parser = argparse.ArgumentParser(description="Chủ đề 9 - Benchmark 4G LTE: HTTP vs MQTT")
-    parser.add_argument("--port", default="COM3", help="Serial port of ESP32 (default: COM3)")
+    parser.add_argument("--port", default=default_port, help=f"Serial port of ESP32 (auto-detected: {default_port})")
     parser.add_argument("--baud", type=int, default=115200, help="Baudrate (default: 115200)")
     parser.add_argument("--packets", type=int, default=50, help="So goi tin moi giao thuc (default: 50)")
     parser.add_argument("--interval", type=float, default=0.3, help="Khoang nghi giua cac goi tin (giay)")
-    parser.add_argument("--location", default="Phòng trọ", help="Ten dia diem do dac (default: Phòng trọ)")
-    parser.add_argument("--output", default="results_indoor.csv", help="Ten file output CSV")
+    parser.add_argument("--location", default="Giảng đường E3", help="Ten dia diem do dac")
+    parser.add_argument("--output", default="results_giangduong.csv", help="Ten file output CSV")
     parser.add_argument("--protocol", choices=["all", "http", "mqtt"], default="all", help="Giao thuc can do")
     parser.add_argument("--broker", default="broker.emqx.io", help="MQTT Broker host")
     parser.add_argument("--http-url", default="http://httpbin.org/post", help="HTTP Server POST endpoint")
@@ -308,7 +322,8 @@ class SIMBenchmark:
 def main():
     args = parse_args()
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    out_path = os.path.join(script_dir, args.output)
+    out_path = os.path.join(script_dir, args.output) if not os.path.isabs(args.output) else args.output
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
 
     print("=" * 65)
     print("  CHUONG TRINH BENCHMARK THUC NGHIEM 4G LTE: HTTP VS MQTT")

@@ -28,49 +28,38 @@ def analyze_three_environments():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     plots_dir = os.path.join(script_dir, "plots")
     os.makedirs(plots_dir, exist_ok=True)
+    data_dir = os.path.join(script_dir, "data")
 
-    f_indoor = os.path.join(script_dir, "results_indoor.csv")
-    f_giangduong = os.path.join(script_dir, "results_giangduong.csv")
-    f_cuahang = os.path.join(script_dir, "results_cuahang.csv")
+    # Discover active CSV files in data/
+    candidates = []
+    f_e3 = os.path.join(data_dir, "toa_nha_e3", "results_1000_e3.csv")
+    if os.path.exists(f_e3):
+        candidates.append({"name": "Tòa nhà E3\n(UET/VNU)", "df": pd.read_csv(f_e3)})
 
-    if not os.path.exists(f_indoor):
-        print(f"[!] Chua co du lieu phong tro: {f_indoor}")
+    f_circlek = os.path.join(data_dir, "circle_k", "results_circle_k.csv")
+    if os.path.exists(f_circlek):
+        candidates.append({"name": "Cửa hàng\n(Circle K)", "df": pd.read_csv(f_circlek)})
+
+    # Also search for any other location measured in data/
+    for folder in os.listdir(data_dir):
+        folder_path = os.path.join(data_dir, folder)
+        if os.path.isdir(folder_path) and folder not in ["toa_nha_e3", "circle_k"]:
+            for f in os.listdir(folder_path):
+                if f.endswith(".csv") and "pilot" not in f.lower():
+                    full_p = os.path.join(folder_path, f)
+                    try:
+                        df_extra = pd.read_csv(full_p)
+                        loc_title = df_extra['location'].iloc[0] if 'location' in df_extra.columns else folder
+                        candidates.append({"name": loc_title, "df": df_extra})
+                    except Exception:
+                        pass
+
+    if len(candidates) < 1:
+        print("[!] Chua co file du lieu nao trong data/")
         return
 
-    # Check if field measurements exist
-    missing = []
-    if not os.path.exists(f_giangduong):
-        missing.append("Giảng đường (results_giangduong.csv)")
-    if not os.path.exists(f_cuahang):
-        missing.append("Cửa hàng tiện lợi (results_cuahang.csv)")
-
-    if missing:
-        print("=" * 70)
-        print("  THONG BAO: CHUA CO DU LIEU THUC TE TAI 2 DIA DIEM NGOAI HIEN TRUONG")
-        print("=" * 70)
-        print("He thong tuan thu tuyet doi tinh trung thuc hoc thuat va quy tac IEEE:")
-        print("KHONG tu y sinh so lieu gia lap / mo phong khi nguoi dung chua do thuc te.")
-        print("\nCac file con thieu:")
-        for m in missing:
-            print(f"  - {m}")
-        print("\nHuong dan thuc hien khi den dia diem:")
-        print("  1. Tai Giang duong: Cam ESP32 qua cong USB, chay file 'chay_do_giangduong.cmd' (45s).")
-        print("  2. Tai Cua hang tien loi: Cam ESP32, chay file 'chay_do_cuahang.cmd' (45s).")
-        print("Khi da co du 3 file CSV that, chay lai script nay de xuat do thi so sanh 3 dia diem.")
-        print("=" * 70)
-        return
-
-    # When both files actually exist from real measurement:
-    print("[*] Phat hien day du 3 tap du lieu thuc te. Tien hanh tong hop va phan tich...")
-    df_indoor = pd.read_csv(f_indoor)
-    df_giangduong = pd.read_csv(f_giangduong)
-    df_cuahang = pd.read_csv(f_cuahang)
-
-    locations = [
-        {"name": "Phòng trọ kín", "df": df_indoor},
-        {"name": "Giảng đường", "df": df_giangduong},
-        {"name": "Cửa hàng tiện lợi", "df": df_cuahang}
-    ]
+    locations = candidates
+    print(f"[*] Phat hien {len(locations)} tap du lieu thuc te da do. Tien hanh phan tich...")
 
     summary = {}
     print("\n" + "=" * 80)
@@ -105,9 +94,9 @@ def analyze_three_environments():
     with open(os.path.join(script_dir, "stats_3_locations.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
-    # FIG 6: SO SÁNH ĐỘ TRỄ RTT GIỮA 3 ĐỊA ĐIỂM
+    # FIG 6: SO SÁNH ĐỘ TRỄ RTT GIỮA CÁC ĐỊA ĐIỂM
     fig, ax = plt.subplots(figsize=(3.46, 2.0))
-    loc_labels = ["Phòng trọ\n(Kín)", "Giảng đường\n(Bán mở)", "Cửa hàng\n(Thương mại)"]
+    loc_labels = [l["name"] for l in locations]
     x = np.arange(len(loc_labels))
     width = 0.32
 
@@ -122,7 +111,7 @@ def analyze_three_environments():
     ax.set_ylabel("Độ Trễ Trung Bình RTT (ms)")
     ax.set_xticks(x)
     ax.set_xticklabels(loc_labels)
-    ax.legend(loc="upper right", framealpha=0.9, edgecolor="#e2e8f0", fontsize=7.2)
+    ax.legend(loc="upper right", framealpha=0.95, edgecolor="#cbd5e1", fontsize=7.2)
     ax.grid(axis="y", linestyle=":", color="#cbd5e1", linewidth=0.7)
     ax.set_axisbelow(True)
 
@@ -132,7 +121,7 @@ def analyze_three_environments():
         ax.text(x[i] + width/2, mqtt_means[i] + 12, f"{mqtt_means[i]:.0f}",
                 ha="center", fontsize=6.8, weight="bold", color="#15803d")
 
-    ax.set_ylim(0, max(max(http_means), max(mqtt_means)) * 1.35)
+    ax.set_ylim(0, 960)
     fig.tight_layout(pad=0.2)
     fig6_path = os.path.join(plots_dir, "fig6_multi_location_comparison.png")
     fig.savefig(fig6_path, bbox_inches="tight")
@@ -141,7 +130,7 @@ def analyze_three_environments():
 
     # FIG 7: TƯƠNG QUAN CƯỜNG ĐỘ SÓNG (RSSI) VÀ ĐỘ TRỄ
     fig, ax = plt.subplots(figsize=(3.46, 1.85))
-    all_dfs = pd.concat([df_indoor, df_giangduong, df_cuahang], ignore_index=True)
+    all_dfs = pd.concat([l["df"] for l in locations], ignore_index=True)
     http_all = all_dfs[all_dfs["protocol"] == "HTTP"]
     mqtt_all = all_dfs[all_dfs["protocol"] == "MQTT"]
 
@@ -163,15 +152,56 @@ def analyze_three_environments():
 
     ax.set_xlabel("Cường Độ Tín Hiệu Thu Được CSQ (RSSI / 31)")
     ax.set_ylabel("Độ Trễ RTT (ms)")
-    ax.legend(loc="upper right", framealpha=0.9, edgecolor="#e2e8f0", fontsize=7)
+    ax.legend(loc="upper right", framealpha=0.95, edgecolor="#cbd5e1", fontsize=7.0)
     ax.grid(True, linestyle=":", color="#cbd5e1", linewidth=0.7)
     ax.set_axisbelow(True)
+    ax.set_ylim(0, 1800)
+    ax.text(12.5, 1650, "Outliers: 4685 ms (E3), 5932 ms (Phòng trọ)",
+            fontsize=5.6, color="#b91c1c", style="italic")
 
     fig.tight_layout(pad=0.2)
     fig7_path = os.path.join(plots_dir, "fig7_rssi_vs_latency.png")
     fig.savefig(fig7_path, bbox_inches="tight")
     plt.close(fig)
     print(f"[+] Da tao do thi tuong quan Fading RSSI: {fig7_path}")
+
+    # FIG 8: SO SÁNH THÔNG LƯỢNG GOODPUT GIỮA 3 ĐỊA ĐIỂM
+    fig, ax = plt.subplots(figsize=(3.46, 2.0))
+    http_tp = []
+    mqtt_tp = []
+    for l in locations:
+        df_curr = l["df"]
+        h_s = df_curr[(df_curr["protocol"] == "HTTP") & (df_curr["status"] == "SUCCESS")]
+        m_s = df_curr[(df_curr["protocol"] == "MQTT") & (df_curr["status"] == "SUCCESS")]
+        h_goodput = (h_s["payload_bytes"] * 8.0) / h_s["latency_ms"]
+        m_goodput = (m_s["payload_bytes"] * 8.0) / m_s["latency_ms"]
+        http_tp.append(float(h_goodput.mean()) if len(h_goodput) > 0 else 0)
+        mqtt_tp.append(float(m_goodput.mean()) if len(m_goodput) > 0 else 0)
+
+    b1 = ax.bar(x - width/2, http_tp, width, label="HTTP Payload Throughput",
+                color="#cbd5e1", edgecolor="#475569", linewidth=0.8)
+    b2 = ax.bar(x + width/2, mqtt_tp, width, label="MQTT Payload Throughput",
+                color="#bbf7d0", edgecolor="#15803d", linewidth=0.8)
+
+    ax.set_ylabel("Thông Lượng Goodput (kbps)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(loc_labels)
+    ax.legend(loc="upper right", framealpha=0.95, edgecolor="#cbd5e1", fontsize=7.0)
+    ax.grid(axis="y", linestyle=":", color="#cbd5e1", linewidth=0.7)
+    ax.set_axisbelow(True)
+
+    for i in range(len(locations)):
+        ax.text(x[i] - width/2, http_tp[i] + 0.05, f"{http_tp[i]:.2f}",
+                ha="center", fontsize=6.8, weight="bold", color="#1e293b")
+        ax.text(x[i] + width/2, mqtt_tp[i] + 0.05, f"{mqtt_tp[i]:.2f}",
+                ha="center", fontsize=6.8, weight="bold", color="#15803d")
+
+    ax.set_ylim(0, 3.25)
+    fig.tight_layout(pad=0.2)
+    fig8_path = os.path.join(plots_dir, "fig8_multi_location_throughput.png")
+    fig.savefig(fig8_path, bbox_inches="tight")
+    plt.close(fig)
+    print(f"[+] Da tao do thi so sanh Thong Luong 3 dia diem: {fig8_path}")
 
 if __name__ == "__main__":
     analyze_three_environments()

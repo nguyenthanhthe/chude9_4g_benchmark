@@ -3,3 +3,8 @@ __pycache__/
 .vscode/
 page_*.png
 ieee_page_*.png
+plots/test_*.png
+report/preview/
+report/preview_page_*.png
+report/final_page_*.png
+report/test_*.png

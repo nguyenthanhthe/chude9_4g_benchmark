@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="399.15pt" height="124.956pt" viewBox="0 0 399.15 124.956" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-16T12:08:58.948774</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 124.956 
+L 399.15 124.956 
+L 399.15 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 8.78085 119.69208 
+L 107.12835 119.69208 
+Q 111.06225 119.69208 111.06225 118.50012 
+L 111.06225 8.8398 
+Q 111.06225 7.64784 107.12835 7.64784 
+L 8.78085 7.64784 
+Q 4.84695 7.64784 4.84695 8.8398 
+L 4.84695 118.50012 
+Q 4.84695 119.69208 8.78085 119.69208 
+z
+" clip-path="url(#pe5a099d426)" style="fill: #f8fafc; stroke: #334155; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 150.40125 119.69208 
+L 248.74875 119.69208 
+Q 252.68265 119.69208 252.68265 118.50012 
+L 252.68265 8.8398 
+Q 252.68265 7.64784 248.74875 7.64784 
+L 150.40125 7.64784 
+Q 146.46735 7.64784 146.46735 8.8398 
+L 146.46735 118.50012 
+Q 146.46735 119.69208 150.40125 119.69208 
+z
+" clip-path="url(#pe5a099d426)" style="fill: #f8fafc; stroke: #334155; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 292.02165 119.69208 
+L 390.36915 119.69208 
+Q 394.30305 119.69208 394.30305 118.50012 
+L 394.30305 8.8398 
+Q 394.30305 7.64784 390.36915 7.64784 
+L 292.02165 7.64784 
+Q 288.08775 7.64784 288.08775 8.8398 
+L 288.08775 118.50012 
+Q 288.08775 119.69208 292.02165 119.69208 
+z
+" clip-path="url(#pe5a099d426)" style="fill: #f8fafc; stroke: #334155; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 13.50153 43.645032 
+L 102.40767 43.645032 
+Q 103.98123 43.645032 103.98123 43.168248 
+L 103.98123 21.116988 
+Q 103.98123 20.640204 102.40767 20.640204 
+L 13.50153 20.640204 
+Q 11.92797 20.640204 11.92797 21.116988 
+L 11.92797 43.168248 
+Q 11.92797 43.645032 13.50153 43.645032 
+z
+" clip-path="url(#pe5a099d426)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 57.9546 52.584732 
+L 57.9546 43.168248 
+" clip-path="url(#pe5a099d426)" style="fill: none; stroke: #0b5cad; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 13.50153 77.854284 
+L 102.40767 77.854284 
+Q 103.98123 77.854284 103.98123 77.3775 
+L 103.98123 52.94232 
+Q 103.98123 52.465536 102.40767 52.465536 
+L 13.50153 52.465536 
+Q 11.92797 52.465536 11.92797 52.94232 
+L 11.92797 77.3775 
+Q 11.92797 77.854284 13.50153 77.854284 
+z
+" clip-path="url(#pe5a099d426)" style="fill: #eff6ff; stroke: #0b5cad; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 57.9546 86.793984 
+L 57.9546 77.3775 
+" clip-path="url(#pe5a099d426)" style="fill: none; stroke: #0b5cad; stroke-width: 1.25; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 13.50153 113.970672 
+L 102.40767 113.970672 
+Q 103.98123 113.970672 103.98123 113.493888 
+L 103.98123 87.270768 
+Q 103.98123 86.793984 102.40767 86.793984 
+L 13.50153 86.793984 
+Q 11.92797 86.793984 11.92797 87.270768 
+L 11.92797 113.493888 
+Q 11.92797 113.970672 13.50153 113.970672 
+z
+" clip-path="url(#pe5a099d426)" style="fill: #ffffff; stroke: #64748b; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 155.90871 113.493888 
+L 243.24129 113.493888 
+Q 246.38841 113.493888 246.38841 112.54032 
+L 246.38841 23.14332 
+Q 246.38841 22.189752 243.24129 22.189752 
+L 155.90871 22.189752 
+Q 152.76159 22.189752 152.76159 23.14332 
+L 152.76159 112.54032 
+Q 152.76159 113.493888 155.90871 113.493888 
+z
+" clip-path="url(#pe5a099d426)" style="fill: #ffffff; stroke: #64748b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 297.52911 58.663728 
+L 384.86169 58.663728 
+Q 388.00881 58.663728 388.00881 57.71016 
+L 388.00881 23.14332 
+Q 388.00881 22.189752 384.86169 22.189752 
+L 297.52911 22.189752 
+Q 294.38199 22.189752 294.38199 23.14332 
+L 294.38199 57.71016 
+Q 294.38199 58.663728 297.52911 58.663728 
+z
+" clip-path="url(#pe5a099d426)" style="fill: #fff5f5; stroke: #b64040; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 300.67623 73.086444 
+L 381.71457 73.086444 
+Q 383.28813 73.086444 383.28813 72.60966 
+L 383.28813 62.835588 
+Q 383.28813 62.358804 381.71457 62.358804 
+L 300.67623 62.358804 
+Q 299.10267 62.358804 299.10267 62.835588 
+L 299.10267 72.60966 
+Q 299.10267 73.086444 300.67623 73.086444 
+z
+" clip-path="url(#pe5a099d426)" style="fill: #f1f5f9; stroke: #94a3b8; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 297.52911 113.493888 
+L 384.86169 113.493888 
+Q 388.00881 113.493888 388.00881 112.54032 
+L 388.00881 77.97348 
+Q 388.00881 77.019912 384.86169 77.019912 
+L 297.52911 77.019912 
+Q 294.38199 77.019912 294.38199 77.97348 
+L 294.38199 112.54032 
+Q 294.38199 113.493888 297.52911 113.493888 
+z
+" clip-path="url(#pe5a099d426)" style="fill: #eff6ff; stroke: #0b5cad; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #0f172a" x="57.9546" y="15.425702" transform="rotate(-0 57.9546 15.425702)">1. Nút Cảm biến IoT</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #0f172a" x="199.575" y="16.173827" transform="rotate(-0 199.575 16.173827)">2. Hạ tầng 4G LTE</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #0f172a" x="341.1954" y="16.173827" transform="rotate(-0 341.1954 16.173827)">3. Hạ tầng Máy chủ</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 6.35px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #0f172a" x="57.9546" y="29.435458" transform="rotate(-0 57.9546 29.435458)">PC Điều khiển (Python)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 5.15px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #334155" x="57.9546" y="37.790077" transform="rotate(-0 57.9546 37.790077)">Sinh JSON (~62 B), đo RTT · Ghi CSV</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 5.1px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: start; fill: #0b5cad" x="64.24884" y="48.960009" transform="rotate(-0 64.24884 48.960009)">USB-C Serial</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 6.25px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #0b5cad" x="57.9546" y="61.188956" transform="rotate(-0 57.9546 61.188956)">ESP-WROOM-32 (240 MHz)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 5.15px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(26.234221 69.017928)">Cầu nối UART2 (115,200 bps)</text>
+    <text style="font-size: 5.15px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(20.747459 74.553824)">D16/D17 | MAC: c8:8a:7b:8c:27:40</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 5.1px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: start; fill: #0b5cad" x="64.24884" y="83.291645" transform="rotate(-0 64.24884 83.291645)">UART2 (TX/RX)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 6.35px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #0f172a" x="57.9546" y="96.036535" transform="rotate(-0 57.9546 96.036535)">SIMCom A7680C-LANS</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 4.75px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(33.948174 103.626861)">LTE Cat-1 | FW: V6.9.01</text>
+    <text style="font-size: 4.75px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(19.848096 109.900364)">Nguồn 5V + tụ 1,000 µF | IMEI: ...2571</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 6.7px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #0b5cad" transform="translate(169.606633 29.69569)">Mạng VinaPhone 4G</text>
+    <text style="font-weight: 700; font-size: 6.7px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #0b5cad" transform="translate(176.038633 36.386562)">(PLMN: 452-02)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 5.7px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(175.376273 44.766137)">LTE Band 3 / Band 1</text>
+    <text style="font-size: 5.7px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(170.415937 50.734927)">EPC &amp; CGNAT Gateway</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 160.236 55.92222 
+L 238.914 55.92222 
+" clip-path="url(#pe5a099d426)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.8"/>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #0f172a" x="199.575" y="66.222987" transform="rotate(-0 199.575 66.222987)">3 Trạm eNodeB (2,000 gói/điểm):</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 5.6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #1e293b" transform="translate(166.395 82.010481)">• E3 (29288501): CSQ 20–27</text>
+    <text style="font-size: 5.6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #1e293b" transform="translate(159.941438 88.457831)">• Circle K (28675340): CSQ 30–31</text>
+    <text style="font-size: 5.6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #1e293b" transform="translate(158.537937 94.905181)">• Phòng trọ (29820940): CSQ 13–21</text>
+    <text style="font-size: 5.6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #1e293b" transform="translate(169.972 102.850224)">(RSSI: −87 đến −51 dBm)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #b64040" x="341.1954" y="34.350441" transform="rotate(-0 341.1954 34.350441)">HTTP/1.1 Server (Port 80)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(322.798525 45.605292)">httpbin.org/post</text>
+    <text style="font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(311.986963 51.850768)">Stateless POST | 200 OK</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 5.25px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #64748b" x="341.1954" y="69.495319" transform="rotate(-0 341.1954 69.495319)">Đo nối tiếp trong cùng phiên</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #0b5cad" x="341.1954" y="89.180601" transform="rotate(-0 341.1954 89.180601)">MQTT Broker (Port 1883)</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(304.337306 100.435452)">broker.emqx.io | Persistent TCP</text>
+    <text style="font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(309.806978 106.680928)">Topic uet/.../sensor | QoS 1</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 112.607132 66.05388 
+Q 128.765632 66.05388 144.924133 66.05388 
+" style="fill: none; stroke-dasharray: 4.995,2.16; stroke-dashoffset: 0; stroke: #0f766e; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 115.807132 67.65388 
+L 112.607132 66.05388 
+L 115.807132 64.45388 
+" style="fill: none; stroke-dasharray: 4.995,2.16; stroke-dashoffset: 0; stroke: #0f766e; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 141.724133 64.45388 
+L 144.924133 66.05388 
+L 141.724133 67.65388 
+" style="fill: none; stroke-dasharray: 4.995,2.16; stroke-dashoffset: 0; stroke: #0f766e; stroke-width: 1.35; stroke-linecap: round"/>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 6.1px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #0f766e" transform="translate(116.987988 52.231761)">Vô tuyến</text>
+    <text style="font-weight: 700; font-size: 6.1px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #0f766e" transform="translate(118.279948 58.193272)">4G LTE</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 254.115728 40.42674 
+Q 270.386032 40.42674 286.656336 40.42674 
+" style="fill: none; stroke: #b64040; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 257.315728 42.02674 
+L 254.115728 40.42674 
+L 257.315728 38.82674 
+" style="fill: none; stroke: #b64040; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 283.456336 38.82674 
+L 286.656336 40.42674 
+L 283.456336 42.02674 
+" style="fill: none; stroke: #b64040; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #b64040" transform="translate(253.797075 28.514306)">HTTP POST</text>
+    <text style="font-weight: 700; font-size: 6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #b64040" transform="translate(259.576294 34.375462)">(~412 B)</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 254.115728 95.2569 
+Q 270.386032 95.2569 286.656336 95.2569 
+" style="fill: none; stroke: #0b5cad; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 257.315728 96.8569 
+L 254.115728 95.2569 
+L 257.315728 93.6569 
+" style="fill: none; stroke: #0b5cad; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 283.456336 93.6569 
+L 286.656336 95.2569 
+L 283.456336 96.8569 
+" style="fill: none; stroke: #0b5cad; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #0b5cad" transform="translate(252.768637 83.340154)">MQTT QoS 1</text>
+    <text style="font-weight: 700; font-size: 6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #0b5cad" transform="translate(256.722544 89.205622)">(Giữ TCP)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe5a099d426">
+   <rect x="2.88" y="2.88" width="393.39" height="119.196"/>
+  </clipPath>
+ </defs>
+</svg>

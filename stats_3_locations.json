@@ -1,0 +1,68 @@
+{
+  "Tòa nhà E3\n(UET/VNU)": {
+    "HTTP": {
+      "mean_ms": 626.81,
+      "median_ms": 605.84,
+      "p95_ms": 674.06,
+      "p99_ms": 791.29,
+      "std_ms": 208.41,
+      "pdr": 100.0,
+      "retries": 0,
+      "goodput_kbps": 0.81
+    },
+    "MQTT": {
+      "mean_ms": 294.76,
+      "median_ms": 285.4,
+      "p95_ms": 324.76,
+      "p99_ms": 353.1,
+      "std_ms": 21.55,
+      "pdr": 100.0,
+      "retries": 0,
+      "goodput_kbps": 1.69
+    }
+  },
+  "Cửa hàng\nCircle K": {
+    "HTTP": {
+      "mean_ms": 597.56,
+      "median_ms": 595.34,
+      "p95_ms": 653.52,
+      "p99_ms": 699.62,
+      "std_ms": 31.37,
+      "pdr": 100.0,
+      "retries": 0,
+      "goodput_kbps": 0.83
+    },
+    "MQTT": {
+      "mean_ms": 295.69,
+      "median_ms": 305.69,
+      "p95_ms": 324.24,
+      "p99_ms": 332.59,
+      "std_ms": 25.77,
+      "pdr": 100.0,
+      "retries": 0,
+      "goodput_kbps": 1.69
+    }
+  },
+  "Phòng trọ\n(Khu dân cư)": {
+    "HTTP": {
+      "mean_ms": 625.46,
+      "median_ms": 592.48,
+      "p95_ms": 873.8,
+      "p99_ms": 1252.92,
+      "std_ms": 227.73,
+      "pdr": 100.0,
+      "retries": 1,
+      "goodput_kbps": 0.82
+    },
+    "MQTT": {
+      "mean_ms": 245.04,
+      "median_ms": 241.26,
+      "p95_ms": 260.63,
+      "p99_ms": 271.59,
+      "std_ms": 9.58,
+      "pdr": 100.0,
+      "retries": 0,
+      "goodput_kbps": 2.02
+    }
+  }
+}
