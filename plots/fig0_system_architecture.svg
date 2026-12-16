@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-16T12:08:58.948774</dc:date>
+    <dc:date>2026-12-16T14:58:54.197900</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 4.84695 7.64784 4.84695 8.8398
 L 4.84695 118.50012 
 Q 4.84695 119.69208 8.78085 119.69208 
 z
-" clip-path="url(#pe5a099d426)" style="fill: #f8fafc; stroke: #334155; stroke-width: 0.95; stroke-linejoin: miter"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: #f8fafc; stroke: #334155; stroke-width: 0.95; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 150.40125 119.69208 
@@ -53,7 +53,7 @@ Q 146.46735 7.64784 146.46735 8.8398
 L 146.46735 118.50012 
 Q 146.46735 119.69208 150.40125 119.69208 
 z
-" clip-path="url(#pe5a099d426)" style="fill: #f8fafc; stroke: #334155; stroke-width: 0.95; stroke-linejoin: miter"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: #f8fafc; stroke: #334155; stroke-width: 0.95; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 292.02165 119.69208 
@@ -66,7 +66,7 @@ Q 288.08775 7.64784 288.08775 8.8398
 L 288.08775 118.50012 
 Q 288.08775 119.69208 292.02165 119.69208 
 z
-" clip-path="url(#pe5a099d426)" style="fill: #f8fafc; stroke: #334155; stroke-width: 0.95; stroke-linejoin: miter"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: #f8fafc; stroke: #334155; stroke-width: 0.95; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 13.50153 43.645032 
@@ -79,12 +79,12 @@ Q 11.92797 20.640204 11.92797 21.116988
 L 11.92797 43.168248 
 Q 11.92797 43.645032 13.50153 43.645032 
 z
-" clip-path="url(#pe5a099d426)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 57.9546 52.584732 
 L 57.9546 43.168248 
-" clip-path="url(#pe5a099d426)" style="fill: none; stroke: #0b5cad; stroke-width: 1.25; stroke-linecap: square"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: none; stroke: #0b5cad; stroke-width: 1.25; stroke-linecap: square"/>
    </g>
    <g id="patch_6">
     <path d="M 13.50153 77.854284 
@@ -97,12 +97,12 @@ Q 11.92797 52.465536 11.92797 52.94232
 L 11.92797 77.3775 
 Q 11.92797 77.854284 13.50153 77.854284 
 z
-" clip-path="url(#pe5a099d426)" style="fill: #eff6ff; stroke: #0b5cad; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: #eff6ff; stroke: #0b5cad; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_2">
     <path d="M 57.9546 86.793984 
 L 57.9546 77.3775 
-" clip-path="url(#pe5a099d426)" style="fill: none; stroke: #0b5cad; stroke-width: 1.25; stroke-linecap: square"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: none; stroke: #0b5cad; stroke-width: 1.25; stroke-linecap: square"/>
    </g>
    <g id="patch_7">
     <path d="M 13.50153 113.970672 
@@ -115,7 +115,7 @@ Q 11.92797 86.793984 11.92797 87.270768
 L 11.92797 113.493888 
 Q 11.92797 113.970672 13.50153 113.970672 
 z
-" clip-path="url(#pe5a099d426)" style="fill: #ffffff; stroke: #64748b; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: #ffffff; stroke: #64748b; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 155.90871 113.493888 
@@ -128,7 +128,7 @@ Q 152.76159 22.189752 152.76159 23.14332
 L 152.76159 112.54032 
 Q 152.76159 113.493888 155.90871 113.493888 
 z
-" clip-path="url(#pe5a099d426)" style="fill: #ffffff; stroke: #64748b; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: #ffffff; stroke: #64748b; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 297.52911 58.663728 
@@ -141,7 +141,7 @@ Q 294.38199 22.189752 294.38199 23.14332
 L 294.38199 57.71016 
 Q 294.38199 58.663728 297.52911 58.663728 
 z
-" clip-path="url(#pe5a099d426)" style="fill: #fff5f5; stroke: #b64040; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: #fff5f5; stroke: #b64040; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 300.67623 73.086444 
@@ -154,7 +154,7 @@ Q 299.10267 62.358804 299.10267 62.835588
 L 299.10267 72.60966 
 Q 299.10267 73.086444 300.67623 73.086444 
 z
-" clip-path="url(#pe5a099d426)" style="fill: #f1f5f9; stroke: #94a3b8; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: #f1f5f9; stroke: #94a3b8; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 297.52911 113.493888 
@@ -167,7 +167,7 @@ Q 294.38199 77.019912 294.38199 77.97348
 L 294.38199 112.54032 
 Q 294.38199 113.493888 297.52911 113.493888 
 z
-" clip-path="url(#pe5a099d426)" style="fill: #eff6ff; stroke: #0b5cad; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: #eff6ff; stroke: #0b5cad; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 7.6px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #0f172a" x="57.9546" y="15.425702" transform="rotate(-0 57.9546 15.425702)">1. Nút Cảm biến IoT</text>
@@ -192,7 +192,7 @@ z
    </g>
    <g id="text_8">
     <text style="font-size: 5.15px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(26.234221 69.017928)">Cầu nối UART2 (115,200 bps)</text>
-    <text style="font-size: 5.15px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(20.747459 74.553824)">D16/D17 | MAC: c8:8a:7b:8c:27:40</text>
+    <text style="font-size: 5.15px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(20.603018 74.553824)">D16/D17 | MAC: c8:8a:7b:xx:xx:40</text>
    </g>
    <g id="text_9">
     <text style="font-weight: 700; font-size: 5.1px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: start; fill: #0b5cad" x="64.24884" y="83.291645" transform="rotate(-0 64.24884 83.291645)">UART2 (TX/RX)</text>
@@ -209,13 +209,13 @@ z
     <text style="font-weight: 700; font-size: 6.7px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #0b5cad" transform="translate(176.038633 36.386562)">(PLMN: 452-02)</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 5.7px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(175.376273 44.766137)">LTE Band 3 / Band 1</text>
+    <text style="font-size: 5.7px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(175.30057 44.766137)">4G LTE (E-UTRAN)</text>
     <text style="font-size: 5.7px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #334155" transform="translate(170.415937 50.734927)">EPC &amp; CGNAT Gateway</text>
    </g>
    <g id="line2d_3">
     <path d="M 160.236 55.92222 
 L 238.914 55.92222 
-" clip-path="url(#pe5a099d426)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.8"/>
+" clip-path="url(#pc2a2d17f65)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.8"/>
    </g>
    <g id="text_14">
     <text style="font-weight: 700; font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #0f172a" x="199.575" y="66.222987" transform="rotate(-0 199.575 66.222987)">3 Trạm eNodeB (2,000 gói/điểm):</text>
@@ -297,7 +297,7 @@ L 283.456336 96.8569
   </g>
  </g>
  <defs>
-  <clipPath id="pe5a099d426">
+  <clipPath id="pc2a2d17f65">
    <rect x="2.88" y="2.88" width="393.39" height="119.196"/>
   </clipPath>
  </defs>

@@ -203,7 +203,7 @@ def plot_fig0_architecture(plots_dir: Path) -> None:
 
     draw_box(ax, x1 + 0.012, 0.375, c_w - 0.024, 0.205,
              "ESP-WROOM-32 (240 MHz)",
-             "Cầu nối UART2 (115,200 bps)\nD16/D17 | MAC: c8:8a:7b:8c:27:40",
+             "Cầu nối UART2 (115,200 bps)\nD16/D17 | MAC: c8:8a:7b:xx:xx:40",
              fc="#EFF6FF", ec=PALETTE["mqtt"], title_color=PALETTE["mqtt"], title_fs=6.25, body_fs=5.15, pad=0.004)
     ax.plot([x1 + c_w / 2, x1 + c_w / 2], [0.296, 0.375], color=PALETTE["mqtt"], lw=1.25, zorder=2)
     ax.text(x1 + c_w / 2 + 0.016, 0.335, "UART2 (TX/RX)", fontsize=5.1, color=PALETTE["mqtt"], va="center", weight="bold")
@@ -219,7 +219,7 @@ def plot_fig0_architecture(plots_dir: Path) -> None:
     ax.add_patch(bts)
     ax.text(x2 + c_w / 2, 0.76, "Mạng VinaPhone 4G\n(PLMN: 452-02)",
             ha="center", va="center", weight="bold", fontsize=6.7, color=PALETTE["mqtt"], linespacing=1.18, zorder=3)
-    ax.text(x2 + c_w / 2, 0.635, "LTE Band 3 / Band 1\nEPC & CGNAT Gateway",
+    ax.text(x2 + c_w / 2, 0.635, "4G LTE (E-UTRAN)\nEPC & CGNAT Gateway",
             ha="center", va="center", fontsize=5.7, color=PALETTE["slate"], linespacing=1.2, zorder=3)
     ax.plot([x2 + 0.025, x2 + c_w - 0.025], [0.555, 0.555], color="#CBD5E1", ls=":", lw=0.8, zorder=3)
     ax.text(x2 + c_w / 2, 0.485, "3 Trạm eNodeB (2,000 gói/điểm):",
@@ -335,7 +335,7 @@ def plot_fig_flowchart(plots_dir: Path) -> None:
     arrow(xc, 0.319, xc, 0.260)
     node(xc, 0.223, mw, 0.060, "Nghỉ 0.05 s; seq ← seq + 1", fc="white", fs=5.2)
     arrow(xc, 0.193, xc, 0.152)
-    diamond(xc, 0.098, 0.38, 0.096, "seq ≤ 1000?", fs=5.3)
+    diamond(xc, 0.098, 0.38, 0.096, "seq ≤ 1,000?", fs=5.3)
 
     # Loop left back to CSQ + JSON + attempt=0 box
     ax.plot([xc - 0.19, 0.025, 0.025], [0.098, 0.098, 0.735], color=PALETTE["mqtt"], lw=0.95)
@@ -436,7 +436,7 @@ def plot_fig_testbed_evidence(plots_dir: Path, locs: List[Dict]) -> None:
     log_text = (
         "# [1] Lệnh AT kiểm chứng (SIMCom A7680C-LANS, VinaPhone 452-02)\n"
         "> ATI         -> Model: A7680C-LANS | Revision: V6.9.01\n"
-        "> AT+CGSN     -> IMEI: 866940078102571 | +CPIN: READY\n"
+        "> AT+CGSN     -> IMEI: 86694007810**** | +CPIN: READY\n"
         "> AT+CPSI?    -> +CPSI: LTE,Online,452-02,0x490,29288501 (E3)\n"
         "> AT+NETOPEN  -> +NETOPEN: 0 | +IPADDR: 10.41.169.160\n"
         "# [2] Bản ghi trích trực tiếp từ 3 tệp CSV (3 điểm × 2,000 gói)\n"
@@ -758,6 +758,255 @@ def plot_fig7_rssi_vs_latency(plots_dir: Path, locs: List[Dict]) -> None:
     save_bundle(fig, plots_dir, "fig7_rssi_vs_latency")
 
 
+def plot_fig_v2_cdf_bimodal(plots_dir: Path, locs: List[Dict]) -> None:
+    """Fig. 4 (v2): (a) Full log-scale per-site ECDF up to 6,000 ms; (b) MQTT bimodal & 10 ms step zoom."""
+    from matplotlib.ticker import FixedLocator, FixedFormatter
+
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(TWO_COL_W, 2.55),
+        gridspec_kw={"width_ratios": [1.22, 1.0], "wspace": 0.25},
+        constrained_layout=False,
+    )
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.80, bottom=0.19)
+
+    site_cfg = [
+        ("e3", "Tòa nhà E3", "#0B5CAD", "#B64040", "-"),
+        ("ck", "Circle K",   "#0F766E", "#D97706", "-."),
+        ("pt", "Phòng trọ",  "#4338CA", "#7F1D1D", ":"),
+    ]
+    by_key = {l["key"]: l["df"] for l in locs}
+
+    # (a) Log-scale ECDF showing all 6 curves + full HTTP heavy tail
+    ax1.axvspan(478.26, 530.29, color="#E2E8F0", alpha=0.65, zorder=1)
+    ax1.axhline(0.95, color=PALETTE["muted"], ls="--", lw=0.75, zorder=2)
+    ax1.text(215, 0.962, "P95", fontsize=6.4, color=PALETTE["slate"], weight="bold")
+
+    for key, label, c_m, c_h, ls in site_cfg:
+        df = by_key[key]
+        for proto, col, lw, ptag in [("MQTT", c_m, 1.45, "MQTT"), ("HTTP", c_h, 1.35, "HTTP")]:
+            vals = np.sort(df[df["protocol"] == proto]["latency_ms"].to_numpy())
+            y = np.arange(1, len(vals) + 1) / len(vals)
+            ax1.plot(vals, y, color=col, ls="-" if proto == "MQTT" else "--",
+                     lw=lw, alpha=0.95 if key == "pt" else 0.85,
+                     label=f"{ptag} – {label}", zorder=4 if proto == "MQTT" else 3)
+
+    ax1.set_xscale("log")
+    ax1.set_xlim(205, 6600)
+    ax1.set_ylim(0.0, 1.03)
+    ticks = [250, 400, 600, 1000, 2000, 5000]
+    ax1.xaxis.set_major_locator(FixedLocator(ticks))
+    ax1.xaxis.set_major_formatter(FixedFormatter([f"{t:,}" for t in ticks]))
+    ax1.xaxis.set_minor_locator(FixedLocator([]))
+    ax1.set_xlabel("Độ trễ khứ hồi RTT (ms, thang logarit)")
+    ax1.set_ylabel("Xác suất tích lũy P(RTT ≤ t)")
+    ax1.grid(True, which="major", color=PALETTE["grid"], lw=0.6)
+    ax1.text(504, 0.50, "Khoảng trống\n478–530 ms\n(δ = 1.00)", fontsize=5.8,
+             ha="center", va="center", color=PALETTE["slate"],
+             bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=PALETTE["grid"], alpha=0.92), zorder=5)
+    ax1.annotate("Đuôi HTTP\nMax 5,933 ms", xy=(5932.6, 1.0), xytext=(2200, 0.55),
+                 fontsize=5.9, color="#7F1D1D", weight="bold",
+                 arrowprops=dict(arrowstyle="->", color="#7F1D1D", lw=0.8), zorder=5)
+    ax1.set_title("(a) Hàm phân bố tích lũy ECDF theo 3 địa điểm", fontsize=7.8, pad=5)
+
+    handles, labels = ax1.get_legend_handles_labels()
+    # Reorder legend into 2 clean rows (3 MQTT top, 3 HTTP bottom)
+    order = [0, 2, 4, 1, 3, 5]
+    fig.legend([handles[i] for i in order], [labels[i] for i in order],
+               loc="upper center", bbox_to_anchor=(0.31, 0.99), ncol=3,
+               frameon=False, fontsize=6.2, columnspacing=0.9, handlelength=1.6)
+
+    # (b) MQTT fine histogram (2 ms bins) showing bimodal clusters + 10 ms polling step
+    bins = np.arange(220, 366, 2.0)
+    for key, label, c_m, _, _ in site_cfg:
+        vals = by_key[key].query("protocol == 'MQTT'")["latency_ms"].to_numpy()
+        ax2.hist(vals, bins=bins, density=True, histtype="stepfilled",
+                 color=c_m, alpha=0.22, edgecolor=c_m, lw=1.05, label=label)
+
+    # Subtle vertical tick lines every 10 ms in Phòng trọ region (230..270)
+    for xq in range(230, 271, 10):
+        ax2.axvline(xq, color="#CBD5E1", ls=":", lw=0.6, zorder=0)
+
+    ax2.set_xlim(220, 365)
+    ax2.set_xlabel("Độ trễ RTT của MQTT QoS 1 (ms, bước cột 2 ms)")
+    ax2.set_ylabel("Mật độ xác suất (1/ms)")
+    ax2.grid(True, axis="y", color=PALETTE["grid"], lw=0.6)
+    ax2.legend(loc="upper right", frameon=True, facecolor="white", edgecolor=PALETTE["grid"], fontsize=6.3)
+    ax2.annotate("Phòng trọ: 1 cụm\n(64% |ΔRTT| ≈ bội 10 ms)", xy=(242, 0.095), xytext=(248, 0.112),
+                 fontsize=5.75, color="#4338CA", weight="bold",
+                 arrowprops=dict(arrowstyle="->", color="#4338CA", lw=0.75))
+    ax2.annotate("2 cụm E3 & CK\n(~275 vs ~315 ms)", xy=(312, 0.025), xytext=(282, 0.047),
+                 fontsize=5.8, color="#0F766E", weight="bold",
+                 arrowprops=dict(arrowstyle="->", color="#0F766E", lw=0.75))
+    ax2.set_title("(b) Phân bố hai cụm MQTT & bước lượng tử 10 ms", fontsize=7.8, pad=5)
+
+    save_bundle(fig, plots_dir, "fig_v2_cdf_bimodal")
+
+
+def plot_fig_v2_timeseries_aligned(plots_dir: Path, locs: List[Dict]) -> None:
+    """Fig. 5 (v2): Aligned 2x3 RTT (top) + unbiased ratio-of-sums rolling Goodput (bottom)."""
+    fig, axes = plt.subplots(
+        2, 3, figsize=(TWO_COL_W, 3.35), sharex="col", sharey="row",
+        gridspec_kw={"wspace": 0.11, "hspace": 0.14},
+    )
+    fig.subplots_adjust(left=0.075, right=0.988, top=0.86, bottom=0.125)
+
+    titles = ["(a) Tòa nhà E3 (Cell 29288501)", "(b) Circle K (Cell 28675340)", "(c) Phòng trọ (Cell 29820940)"]
+    clip_y = 1600.0
+
+    for col_idx, loc in enumerate(locs):
+        df = loc["df"]
+        h = df[df["protocol"] == "HTTP"].sort_values("seq")
+        m = df[df["protocol"] == "MQTT"].sort_values("seq")
+        ax_top = axes[0, col_idx]
+        ax_bot = axes[1, col_idx]
+
+        # Highlight warm-up zone on Phòng trọ
+        if loc["key"] == "pt":
+            ax_top.axvspan(1, 100, color="#FEF3C7", alpha=0.65, zorder=0)
+            ax_bot.axvspan(1, 100, color="#FEF3C7", alpha=0.65, zorder=0)
+
+        # Top: RTT with clipped spike markers
+        h_seq = h["seq"].to_numpy()
+        h_rtt = h["latency_ms"].to_numpy()
+        m_seq = m["seq"].to_numpy()
+        m_rtt = m["latency_ms"].to_numpy()
+
+        ax_top.plot(h_seq, np.minimum(h_rtt, clip_y), color=PALETTE["http"], lw=0.65, alpha=0.85, label="HTTP POST (200 OK)")
+        ax_top.plot(m_seq, m_rtt, color=PALETTE["mqtt"], lw=0.65, alpha=0.92, label="MQTT QoS 1 (PUBACK)")
+
+        clipped = h_rtt > clip_y
+        if np.any(clipped):
+            ax_top.scatter(h_seq[clipped], np.full(np.sum(clipped), clip_y - 35),
+                           marker="^", s=16, color="#7F1D1D", zorder=5,
+                           label="Đỉnh HTTP > 1,600 ms" if col_idx == 0 else None)
+
+        ax_top.set_ylim(0, clip_y + 70)
+        ax_top.set_xlim(0, 1000)
+        ax_top.set_yticks([0, 500, 1000, 1500])
+        ax_top.grid(True, color=PALETTE["grid"], lw=0.55)
+        ax_top.set_title(titles[col_idx], fontsize=7.6, pad=4)
+
+        if loc["key"] == "e3":
+            ax_top.text(445, 1340, "4 gói >1 s\nMax 4,685 ms", fontsize=5.8, color="#7F1D1D",
+                        bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="#F1C4C4", alpha=0.9))
+        elif loc["key"] == "ck":
+            ax_top.text(500, 1280, "0 gói >1 s\nMax HTTP: 801 ms", fontsize=5.8, ha="center", color=PALETTE["slate"],
+                        bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=PALETTE["grid"], alpha=0.9))
+        else:
+            ax_top.annotate("Warm-up (1–100)\n28/29 gói >1 s\nMax 5,933 ms; retry=1",
+                            xy=(85, 1380), xytext=(445, 1265), fontsize=5.6, color="#7F1D1D",
+                            bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="#F1C4C4", alpha=0.92),
+                            arrowprops=dict(arrowstyle="->", color="#B64040", lw=0.75))
+
+        # Bottom: Rolling 50-packet unbiased Ratio-of-Sums Goodput (sum bits / sum RTT)
+        for sub, col, lbl in [(m, PALETTE["mqtt"], "MQTT QoS 1 (TB trượt 50 gói)"),
+                              (h, PALETTE["http"], "HTTP POST (TB trượt 50 gói)")]:
+            bits = sub["payload_bytes"].to_numpy() * 8.0
+            rtts = sub["latency_ms"].to_numpy()
+            seqs = sub["seq"].to_numpy()
+            inst_gp = bits / rtts
+            win = 50
+            csum_b = np.cumsum(np.insert(bits, 0, 0.0))
+            csum_t = np.cumsum(np.insert(rtts, 0, 0.0))
+            roll_gp = (csum_b[win:] - csum_b[:-win]) / (csum_t[win:] - csum_t[:-win])
+            ax_bot.plot(seqs, inst_gp, color=col, lw=0.32, alpha=0.22)
+            ax_bot.plot(seqs[win - 1:], roll_gp, color=col, lw=1.35, label=lbl)
+
+        gp_m = (m["payload_bytes"].sum() * 8.0) / m["latency_ms"].sum()
+        gp_h = (h["payload_bytes"].sum() * 8.0) / h["latency_ms"].sum()
+        ax_bot.text(970, 2.32, f"MQTT {gp_m:.2f} | HTTP {gp_h:.2f} kbps",
+                    ha="right", va="top", fontsize=5.8, color=PALETTE["slate"],
+                    bbox=dict(boxstyle="round,pad=0.12", fc="white", ec=PALETTE["grid"], alpha=0.9))
+        if loc["key"] == "pt":
+            ax_bot.text(125, 0.25, "Đáy warm-up:\n0.45 kbps (seq 55)", fontsize=5.6, color="#7F1D1D")
+
+        ax_bot.set_ylim(0, 2.55)
+        ax_bot.set_yticks([0.0, 0.5, 1.0, 1.5, 2.0, 2.5])
+        ax_bot.set_xticks([0, 250, 500, 750, 1000])
+        ax_bot.grid(True, color=PALETTE["grid"], lw=0.55)
+
+    axes[0, 0].set_ylabel("Độ trễ RTT (ms)\n[Cắt tại 1,600 ms]", fontsize=7.4)
+    axes[1, 0].set_ylabel("Goodput giao thức\n(kbps, tỷ số tổng)", fontsize=7.4)
+    fig.supxlabel("Chỉ số gói tin seq tại mỗi địa điểm (1,000 HTTP + 1,000 MQTT mỗi điểm)", fontsize=7.8, y=0.025)
+
+    h0, l0 = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h0, l0, loc="upper center", bbox_to_anchor=(0.5, 0.985), ncol=3, frameon=False, fontsize=7.0)
+
+    save_bundle(fig, plots_dir, "fig_v2_timeseries_aligned")
+
+
+def plot_fig_v2_csq_spearman(plots_dir: Path, locs: List[Dict]) -> None:
+    """Fig. 6 (v2): CSQ vs RTT scatter with 100-sample direct Spearman rho & Simpson's paradox."""
+    from scipy.stats import spearmanr
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(TWO_COL_W, 2.50), gridspec_kw={"wspace": 0.20})
+    fig.subplots_adjust(left=0.08, right=0.985, top=0.80, bottom=0.19)
+
+    site_styles = [
+        ("e3", "Tòa nhà E3 (29288501)", "#0B5CAD", "o"),
+        ("ck", "Circle K (28675340)",   "#0F766E", "^"),
+        ("pt", "Phòng trọ (29820940)",  "#B7791F", "s"),
+    ]
+    by_key = {l["key"]: l["df"] for l in locs}
+    rng = np.random.default_rng(7)
+
+    for ax, proto, ylim, title in [
+        (ax1, "HTTP", (480, 1550), "(a) HTTP POST — Đuôi trễ tại E3 & Phòng trọ"),
+        (ax2, "MQTT", (200, 505),  "(b) MQTT QoS 1 — Nội trạm bất biến (n = 100/điểm)"),
+    ]:
+        sp_parts = []
+        c300, r300 = [], []
+        for key, label, col, mk in site_styles:
+            sub = by_key[key].query("protocol == @proto").sort_values("seq")
+            # Direct AT+CSQ samples (seq mod 10 == 1)
+            sub100 = sub[sub["seq"] % 10 == 1]
+            c_dir = sub100["rssi"].to_numpy(dtype=float)
+            r_dir = sub100["latency_ms"].to_numpy(dtype=float)
+            c300.append(c_dir)
+            r300.append(r_dir)
+            rho, pval = spearmanr(c_dir, r_dir)
+            short = {"e3": "E3", "ck": "CK", "pt": "PT"}[key]
+            sp_parts.append(f"{short}: {rho:+.3f}")
+
+            # Plot subtle background points (all 1,000) + crisp foreground 100 direct readings
+            jit_all = rng.uniform(-0.22, 0.22, size=len(sub))
+            ax.scatter(sub["rssi"] + jit_all, np.minimum(sub["latency_ms"], ylim[1] - 10),
+                       s=4.5, alpha=0.14, color=col, edgecolors="none", zorder=2)
+            jit_100 = rng.uniform(-0.18, 0.18, size=len(sub100))
+            ax.scatter(c_dir + jit_100, np.minimum(r_dir, ylim[1] - 10),
+                       s=11, alpha=0.65, color=col, marker=mk, edgecolors="white", linewidths=0.25,
+                       label=label, zorder=3)
+
+            # Intra-cell median & IQR diamond at mean CSQ
+            med_c = float(np.mean(c_dir))
+            q25, med_r, q75 = np.percentile(sub["latency_ms"], [25, 50, 75])
+            ax.errorbar(med_c, med_r, yerr=[[med_r - q25], [q75 - med_r]],
+                        fmt="D", ms=4.8, color="#0F172A", mfc=col, mec="#0F172A",
+                        elinewidth=1.35, capsize=3, zorder=5)
+
+        if proto == "HTTP":
+            note = "Ngoài khung: 33 gói >1 s (E3: 4, PT: 29)\nMax 5,933 ms (PT); 0 gói >1 s tại Circle K"
+        else:
+            rho_p, p_p = spearmanr(np.concatenate(c300), np.concatenate(r300))
+            note = (f"Spearman ρ (n=100/điểm): {', '.join(sp_parts)} (p > 0.47)\n"
+                    f"Gộp 300 mẫu: ρ = {rho_p:+.3f} (p < 10⁻¹⁶) — Nghịch lý Simpson")
+
+        ax.set_ylim(*ylim)
+        ax.set_xlim(12.2, 32.3)
+        ax.set_xlabel("Chỉ số tín hiệu 3GPP CSQ (RSSI ≈ 2×CSQ − 113 dBm)")
+        ax.set_ylabel("Độ trễ khứ hồi RTT (ms)")
+        ax.grid(True, color=PALETTE["grid"], lw=0.55)
+        ax.text(0.025, 0.96, note, transform=ax.transAxes, va="top", ha="left", fontsize=5.85,
+                color=PALETTE["slate"],
+                bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=PALETTE["grid"], alpha=0.95), zorder=6)
+        ax.set_title(title, fontsize=7.6, pad=5)
+
+    handles, labels = ax1.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.985), ncol=3, frameon=False, fontsize=7.0)
+
+    save_bundle(fig, plots_dir, "fig_v2_csq_spearman")
+
+
 def generate_all_plots(_csv_file: str | None = None) -> None:
     """Run full verified IEEE plotting pipeline from raw 4G LTE CSV datasets."""
     apply_ieee_rcparams()
@@ -778,6 +1027,9 @@ def generate_all_plots(_csv_file: str | None = None) -> None:
     plot_fig6_multi_location(plots_dir, locs)
     plot_fig4_overhead(plots_dir, stats["HTTP"]["avg_payload_bytes"])
     plot_fig7_rssi_vs_latency(plots_dir, locs)
+    plot_fig_v2_cdf_bimodal(plots_dir, locs)
+    plot_fig_v2_timeseries_aligned(plots_dir, locs)
+    plot_fig_v2_csq_spearman(plots_dir, locs)
     print("[DONE] All IEEE vector SVG + 600 DPI PNG figures generated successfully.")
 
 
