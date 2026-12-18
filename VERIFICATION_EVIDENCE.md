@@ -22,12 +22,12 @@ Tài liệu này cung cấp **5 tầng bằng chứng vật lý độc lập** m
 ## 🛡️ 2. Hệ thống 5 tầng Bằng chứng Xác thực Vật lý
 
 ### Tầng 1: Dấu vân tay phần cứng vật lý (Silicon Hardware Fingerprints)
-* **ESP32 MAC Address:** `c8:8a:7b:8c:27:40`  
+* **ESP32 MAC Address:** `[đã ẩn]`  
   *(Địa chỉ MAC phần cứng được ghi vĩnh viễn trong khối eFuse từ nhà máy sản xuất Espressif, được đọc trực tiếp khi nạp code qua `esptool.py`)*.
 * **Module SIMCom:** `A7680C-LANS` (P/N: `S2-10CW8`, Firmware: `V6.9.01`).
-* **Số IMEI phần cứng:** `866940078102571`  
+* **Số IMEI phần cứng:** `[đã ẩn]`  
   *(IMEI thực tế đã được đăng ký trên cơ sở dữ liệu thiết bị EIR của nhà mạng viễn thông Việt Nam)*.
-* **Số thuê bao & SIM:** Thuê bao VinaPhone `0834310806` chính chủ của sinh viên Nguyễn Thanh Thế, đã hoàn tất xác thực sinh trắc học trên MyVNPT.
+* **SIM thử nghiệm:** VinaPhone (số thuê bao cá nhân đã được ẩn).
 
 ---
 
@@ -79,6 +79,6 @@ python demo_live.py
 
 | Câu hỏi của Giảng viên | Câu trả lời chuẩn chỉ của Nhóm |
 | :--- | :--- |
-| **"Dữ liệu này có phải AI mô phỏng không?"** | *"Dạ thưa Thầy, toàn bộ dữ liệu được đo trực tiếp từ vi điều khiển ESP32 và module SIMCom A7680C qua cổng COM3. Nhóm có mã định danh phần cứng IMEI `866940078102571`, địa chỉ MAC ESP32 `c8:8a:7b:8c:27:40` và trích xuất được trực tiếp mã trạm phát BTS VinaPhone Cell ID `29820979`, TAC `0x490` tại phòng trọ."* |
+| **"Dữ liệu này có phải AI mô phỏng không?"** | *"Dạ thưa Thầy, toàn bộ dữ liệu được đo trực tiếp từ vi điều khiển ESP32 và module SIMCom A7680C qua cổng COM3. Nhóm có mã định danh phần cứng IMEI `[đã ẩn]`, địa chỉ MAC ESP32 `[đã ẩn]` và trích xuất được trực tiếp mã trạm phát BTS VinaPhone Cell ID `29820979`, TAC `0x490` tại phòng trọ."* |
 | **"Làm sao Thầy tin đây là kết nối 4G thật?"** | *"Dạ em xin phép cắm mạch vào máy tính và chạy file `demo_live.py` ngay tại đây. Thầy có thể mở máy điện thoại của Thầy subscribe topic `uet/mangkhongday/chude9/sensor` trên broker `broker.emqx.io` để thấy dữ liệu từ SIM 4G bắn lên màn hình của Thầy trong vòng 10 giây ạ."* |
 | **"Tại sao độ trễ HTTP lại cao hơn MQTT hơn 2 lần?"** | *"Dạ thưa Thầy, vì HTTP có Request Header dạng chuỗi văn bản chiếm tới ~350 bytes và phải bắt tay TCP/HTTP parsing từng lượt; trong khi MQTT là persistent connection, header nhị phân chỉ 4 bytes nên qua sóng vô tuyến 4G thời gian truyền khung ngắn hơn nhiều và Broker phản hồi `PUBACK` ngay lập tức."* |
